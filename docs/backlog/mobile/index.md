@@ -3,7 +3,7 @@
 - [x] 01-bootstrap
 - [x] 02-arquitetura-modular
 - [x] 03-design-system
-- [ ] 04-formularios-validacao
+- [x] 04-formularios-validacao
 - [ ] 05-gerenciamento-estado
 - [ ] 06-autenticacao-sessao
 - [ ] 07-ambientes

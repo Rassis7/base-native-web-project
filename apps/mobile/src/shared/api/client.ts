@@ -1,3 +1,5 @@
+import { Platform } from 'react-native';
+
 import { ApiError } from './errors';
 import type { ApiRequestOptions, TokenProvider } from './types';
 
@@ -50,12 +52,18 @@ export class ApiClient {
       headers.Authorization = `Bearer ${accessToken}`;
     }
 
-    const response = await fetch(`${this.baseUrl}${path}`, {
+    const init: RequestInit = {
       method: options.method ?? 'GET',
       headers,
       body: options.body != null ? JSON.stringify(options.body) : undefined,
       signal: options.signal,
-    });
+    };
+
+    if (Platform.OS === 'web') {
+      init.credentials = 'include';
+    }
+
+    const response = await fetch(`${this.baseUrl}${path}`, init);
 
     if (response.status === 401 && allowRetry && this.tokenProvider) {
       const refreshed = await this.tokenProvider.refreshAccessToken();

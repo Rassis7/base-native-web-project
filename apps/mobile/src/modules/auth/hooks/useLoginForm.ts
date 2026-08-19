@@ -4,7 +4,7 @@ import { loginSchema } from '../schemas/loginSchema';
 import { useLogin } from './useLogin';
 
 export function useLoginForm() {
-  const { login, session } = useLogin();
+  const { mutateAsync: login, isPending } = useLogin();
 
   const form = useZodForm(loginSchema, {
     defaultValues: { email: '', password: '' },
@@ -20,5 +20,5 @@ export function useLoginForm() {
     }
   });
 
-  return { form, onSubmit, isLoading: form.formState.isSubmitting, session };
+  return { form, onSubmit, isLoading: isPending };
 }

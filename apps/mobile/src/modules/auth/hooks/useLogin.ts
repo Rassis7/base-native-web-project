@@ -1,15 +1,17 @@
-import { useState } from 'react';
+import { useMutation } from '@tanstack/react-query';
+
+import { useSession } from '@/shared/state';
 
 import { AuthService } from '../services/AuthService';
-import type { LoginCredentials, Session } from '../types/auth';
+import type { LoginCredentials } from '../types/auth';
 
 export function useLogin() {
-  const [session, setSession] = useState<Session | null>(null);
+  const { signIn } = useSession();
 
-  const login = async (credentials: LoginCredentials) => {
-    const result = await AuthService.login(credentials);
-    setSession(result);
-  };
-
-  return { login, session };
+  return useMutation({
+    mutationFn: (credentials: LoginCredentials) => AuthService.login(credentials),
+    onSuccess: (session) => {
+      void signIn(session);
+    },
+  });
 }
