@@ -1,0 +1,22 @@
+# Execução das tarefas do backlog
+
+- [x] 01-bootstrap
+- [x] 02-arquitetura-modular
+- [x] 03-design-system
+- [ ] 04-formularios-validacao
+- [ ] 05-gerenciamento-estado
+- [ ] 06-autenticacao-sessao
+- [ ] 07-ambientes
+- [ ] 08-build-distribuicao
+- [ ] 09-observabilidade
+- [ ] 10-analytics-feature-flags
+- [ ] 11-navegacao-experiencia-nativa
+- [ ] 12-listas-performance
+- [ ] 13-chat-ia
+- [ ] 14-compartilhamento-monorepo
+- [ ] 15-traducao-web-react-native
+- [ ] 16-skill-opencode
+- [ ] 17-seguranca-secrets
+- [ ] 18-qualidade-developer-experience
+- [ ] 19-documentacao-plataforma
+- [ ] 20-adrs-complementares

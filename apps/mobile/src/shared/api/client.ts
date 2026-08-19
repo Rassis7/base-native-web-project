@@ -1,0 +1,103 @@
+import { ApiError } from './errors';
+import type { ApiRequestOptions, TokenProvider } from './types';
+
+export class ApiClient {
+  private readonly baseUrl: string;
+  private readonly tokenProvider?: TokenProvider;
+
+  constructor(baseUrl: string, tokenProvider?: TokenProvider) {
+    this.baseUrl = baseUrl.replace(/\/+$/, '');
+    this.tokenProvider = tokenProvider;
+  }
+
+  async get<T>(path: string, options: ApiRequestOptions = {}): Promise<T> {
+    return this.request<T>(path, { ...options, method: 'GET' });
+  }
+
+  async post<T>(path: string, body?: unknown, options: ApiRequestOptions = {}): Promise<T> {
+    return this.request<T>(path, { ...options, method: 'POST', body });
+  }
+
+  async put<T>(path: string, body?: unknown, options: ApiRequestOptions = {}): Promise<T> {
+    return this.request<T>(path, { ...options, method: 'PUT', body });
+  }
+
+  async patch<T>(path: string, body?: unknown, options: ApiRequestOptions = {}): Promise<T> {
+    return this.request<T>(path, { ...options, method: 'PATCH', body });
+  }
+
+  async delete<T>(path: string, options: ApiRequestOptions = {}): Promise<T> {
+    return this.request<T>(path, { ...options, method: 'DELETE' });
+  }
+
+  async request<T>(path: string, options: ApiRequestOptions = {}): Promise<T> {
+    return this.performRequest<T>(path, options, true);
+  }
+
+  private async performRequest<T>(
+    path: string,
+    options: ApiRequestOptions,
+    allowRetry: boolean,
+  ): Promise<T> {
+    const headers: Record<string, string> = {
+      Accept: 'application/json',
+      'Content-Type': 'application/json',
+      ...options.headers,
+    };
+
+    const accessToken = await this.tokenProvider?.getAccessToken();
+    if (accessToken) {
+      headers.Authorization = `Bearer ${accessToken}`;
+    }
+
+    const response = await fetch(`${this.baseUrl}${path}`, {
+      method: options.method ?? 'GET',
+      headers,
+      body: options.body != null ? JSON.stringify(options.body) : undefined,
+      signal: options.signal,
+    });
+
+    if (response.status === 401 && allowRetry && this.tokenProvider) {
+      const refreshed = await this.tokenProvider.refreshAccessToken();
+      if (refreshed) {
+        return this.performRequest<T>(path, options, false);
+      }
+    }
+
+    if (!response.ok) {
+      throw await this.normalizeError(response);
+    }
+
+    if (response.status === 204) {
+      return undefined as T;
+    }
+
+    return (await response.json()) as T;
+  }
+
+  private async normalizeError(response: Response): Promise<ApiError> {
+    const fallbackMessage = `Request failed with status ${response.status}`;
+    let payload: unknown;
+
+    try {
+      payload = await response.json();
+    } catch {
+      return new ApiError(fallbackMessage, response.status);
+    }
+
+    let message = fallbackMessage;
+    let code: string | undefined;
+
+    if (payload && typeof payload === 'object') {
+      const record = payload as Record<string, unknown>;
+      if (typeof record.message === 'string') {
+        message = record.message;
+      }
+      if (typeof record.code === 'string') {
+        code = record.code;
+      }
+    }
+
+    return new ApiError(message, response.status, { code, payload });
+  }
+}
