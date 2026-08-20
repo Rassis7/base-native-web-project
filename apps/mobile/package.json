@@ -57,6 +57,7 @@
     "eslint": "^9.0.0",
     "eslint-config-expo": "~57.0.1",
     "postcss": "^8.5.26",
+    "prettier": "^3.9.6",
     "storybook": "^10.5.4",
     "tailwindcss": "^4.3.3",
     "typescript": "~6.0.3",
@@ -70,7 +71,10 @@
     "web": "expo start --web",
     "lint": "expo lint",
     "typecheck": "tsc --noEmit",
-    "test": "vitest run"
+    "test": "vitest run",
+    "format": "prettier --write \"src/**/*.{ts,tsx}\" \"*.{ts,tsx,js,mjs,json}\" \"app.config.ts\" \"eas.json\"",
+    "format:check": "prettier --check \"src/**/*.{ts,tsx}\" \"*.{ts,tsx,js,mjs,json}\" \"app.config.ts\" \"eas.json\"",
+    "validate": "npm run lint && npm run typecheck && npm test"
   },
   "private": true,
   "engines": {

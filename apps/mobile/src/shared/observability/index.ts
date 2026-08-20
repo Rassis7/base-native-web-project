@@ -1,4 +1,10 @@
-export { initSentry, wrapApp, captureException, addBreadcrumb, sentry } from './sentry';
+export {
+  initSentry,
+  wrapApp,
+  captureException,
+  addBreadcrumb,
+  sentry,
+} from './sentry';
 export { sanitize, sanitizeHeaders, sanitizeUrl } from './sanitize';
 export { safeLog, isSensitiveValue } from './safeLog';
 export { observabilityReporter } from './reporter';

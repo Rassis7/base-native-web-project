@@ -1,3 +1,4 @@
+/* eslint-disable no-console -- facade consciente; todo log passa pela sanitização */
 import { sanitize } from './sanitize';
 
 const SENSITIVE_PATTERNS: RegExp[] = [
@@ -31,4 +32,5 @@ export function safeLog(...args: unknown[]): void {
     }
     return sanitize(arg);
   });
-  console.info(...sanitized.map((arg) => serialize(arg)));}
+  console.info(...sanitized.map((arg) => serialize(arg)));
+}
