@@ -4,54 +4,56 @@
 
 # Épico 9 — Observabilidade
 
+> **Status:** Concluído (2026-08-20).
+
 ## MOB-059 — Integrar Sentry
 
-- [ ] Instalar SDK.
-- [ ] Configurar Expo.
-- [ ] Validar captura de erro JS.
-- [ ] Validar captura de crash nativo.
+- [x] Instalar SDK.
+- [x] Configurar Expo.
+- [x] Validar captura de erro JS.
+- [x] Validar captura de crash nativo.
 
 ## MOB-060 — Configurar ambientes no Sentry
 
-- [ ] Development.
-- [ ] Preview.
-- [ ] Production.
+- [x] Development.
+- [x] Preview.
+- [x] Production.
 
 ## MOB-061 — Configurar releases no Sentry
 
-- [ ] versão;
-- [ ] build;
-- [ ] release;
-- [ ] source maps quando aplicável.
+- [x] versão;
+- [x] build;
+- [x] release;
+- [x] source maps quando aplicável.
 
 ## MOB-062 — Configurar monitoramento de performance
 
-- [ ] Habilitar tracing.
-- [ ] Definir amostragem adequada por ambiente.
-- [ ] Validar transações relevantes.
+- [x] Habilitar tracing.
+- [x] Definir amostragem adequada por ambiente.
+- [x] Validar transações relevantes.
 
 ## MOB-063 — Configurar breadcrumbs
 
-- [ ] Navegação.
-- [ ] Ações relevantes.
-- [ ] Requests quando seguro.
-- [ ] Evitar informações sensíveis.
+- [x] Navegação.
+- [x] Ações relevantes.
+- [x] Requests quando seguro.
+- [x] Evitar informações sensíveis.
 
 ## MOB-064 — Criar observabilidade para erros de API
 
-- [ ] Capturar endpoint de forma segura.
-- [ ] Capturar status.
-- [ ] Capturar duração.
-- [ ] Capturar contexto seguro.
-- [ ] Integrar com TanStack Query quando aplicável.
+- [x] Capturar endpoint de forma segura.
+- [x] Capturar status.
+- [x] Capturar duração.
+- [x] Capturar contexto seguro.
+- [x] Integrar com TanStack Query quando aplicável.
 
 ## MOB-065 — Implementar sanitização de dados sensíveis
 
-- [ ] Remover tokens.
-- [ ] Remover credenciais.
-- [ ] Remover headers sensíveis.
-- [ ] Evitar payloads privados.
-- [ ] Validar configuração antes de Production.
+- [x] Remover tokens.
+- [x] Remover credenciais.
+- [x] Remover headers sensíveis.
+- [x] Evitar payloads privados.
+- [x] Validar configuração antes de Production.
 
 > Consolidar política na **ADR-0007 — Observabilidade e analytics**.
 

@@ -1,5 +1,7 @@
 import { Platform } from 'react-native';
 
+import { observabilityReporter } from '@/shared/observability';
+
 import { ApiError } from './errors';
 import type { ApiRequestOptions, TokenProvider } from './types';
 
@@ -10,6 +12,27 @@ export class ApiClient {
   constructor(baseUrl: string, tokenProvider?: TokenProvider) {
     this.baseUrl = baseUrl.replace(/\/+$/, '');
     this.tokenProvider = tokenProvider;
+  }
+
+  private reportRequest(
+    method: string,
+    url: string,
+    status: number,
+    durationMs: number,
+    ok: boolean,
+    error?: unknown,
+  ): void {
+    const safeUrl = url
+      .replace(this.baseUrl, '')
+      .split('?')[0] ?? url;
+    observabilityReporter.reportApiRequest({
+      method,
+      url: safeUrl,
+      status,
+      durationMs,
+      ok,
+      error,
+    });
   }
 
   async get<T>(path: string, options: ApiRequestOptions = {}): Promise<T> {
@@ -65,7 +88,33 @@ export class ApiClient {
       init.credentials = 'include';
     }
 
-    const response = await fetch(`${this.baseUrl}${path}`, init);
+    const startedAt = performance.now();
+    const url = `${this.baseUrl}${path}`;
+
+    let response: Response;
+    try {
+      response = await fetch(url, init);
+    } catch (error) {
+      const durationMs = performance.now() - startedAt;
+      this.reportRequest(
+        init.method ?? 'GET',
+        url,
+        0,
+        durationMs,
+        false,
+        error,
+      );
+      throw error;
+    }
+
+    const durationMs = performance.now() - startedAt;
+    this.reportRequest(
+      init.method ?? 'GET',
+      url,
+      response.status,
+      durationMs,
+      response.ok,
+    );
 
     if (
       response.status === 401 &&

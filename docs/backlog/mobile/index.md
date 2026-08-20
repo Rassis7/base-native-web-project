@@ -8,7 +8,7 @@
 - [x] 06-autenticacao-sessao
 - [x] 07-ambientes
 - [x] 08-build-distribuicao
-- [ ] 09-observabilidade
+- [x] 09-observabilidade
 - [ ] 10-analytics-feature-flags
 - [ ] 11-navegacao-experiencia-nativa
 - [ ] 12-listas-performance

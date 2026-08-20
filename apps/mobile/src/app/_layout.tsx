@@ -1,15 +1,28 @@
 import '../global.css';
 
-import { DarkTheme, DefaultTheme, Stack, ThemeProvider } from 'expo-router';
+import { DarkTheme, DefaultTheme, Stack, ThemeProvider, usePathname } from 'expo-router';
 import { StatusBar } from 'expo-status-bar';
+import { useEffect } from 'react';
 import { ActivityIndicator, useColorScheme, View } from 'react-native';
 import { GestureHandlerRootView } from 'react-native-gesture-handler';
 
 import { configureAuthSession } from '@/modules/auth/bootstrap';
+import { addBreadcrumb, initSentry } from '@/shared/observability';
 import { AppProviders } from '@/shared/providers';
 import { useSession } from '@/shared/state';
 
+initSentry();
 configureAuthSession();
+
+function NavigationBreadcrumbs() {
+  const pathname = usePathname();
+
+  useEffect(() => {
+    addBreadcrumb('navigation', { screen: pathname });
+  }, [pathname]);
+
+  return null;
+}
 
 function RootNavigator() {
   const { hydrated } = useSession();
@@ -38,6 +51,7 @@ export default function RootLayout() {
     <GestureHandlerRootView style={{ flex: 1 }}>
       <AppProviders>
         <ThemeProvider value={colorScheme === 'dark' ? DarkTheme : DefaultTheme}>
+          <NavigationBreadcrumbs />
           <RootNavigator />
           <StatusBar style="auto" />
         </ThemeProvider>

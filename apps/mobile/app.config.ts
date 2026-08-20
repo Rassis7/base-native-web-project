@@ -67,6 +67,13 @@ export default ({ config }: ConfigContext): ExpoConfig => ({
         imageWidth: 76,
       },
     ],
+    [
+      '@sentry/react-native',
+      {
+        organization: 'PLACEHOLDER_ORG',
+        project: 'PLACEHOLDER_PROJECT',
+      },
+    ],
   ],
 
   experiments: {
