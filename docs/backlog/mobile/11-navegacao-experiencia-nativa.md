@@ -4,40 +4,44 @@
 
 # Épico 11 — Navegação e experiência nativa
 
+> **Status:** Concluído (2026-08-20).
+
 ## MOB-072 — Configurar Safe Area global
 
-- [ ] Configurar provider.
-- [ ] Definir convenções para telas.
-- [ ] Evitar tratamento inconsistente entre módulos.
+- [x] Configurar provider.
+- [x] Definir convenções para telas.
+- [x] Evitar tratamento inconsistente entre módulos.
 
 ## MOB-073 — Definir estratégia de Keyboard Handling
 
-- [ ] Formulários.
-- [ ] Telas com inputs.
-- [ ] Chat.
-- [ ] iOS.
-- [ ] Android.
+- [x] Formulários.
+- [x] Telas com inputs.
+- [x] Chat.
+- [x] iOS.
+- [x] Android.
 
 ## MOB-074 — Definir convenções de navegação
 
-- [ ] push;
-- [ ] replace;
-- [ ] back;
-- [ ] modal routes;
-- [ ] protected routes;
-- [ ] relação entre Expo Router e Screens dos módulos.
+- [x] push;
+- [x] replace;
+- [x] back;
+- [x] modal routes;
+- [x] protected routes;
+- [x] relação entre Expo Router e Screens dos módulos.
 
 ## MOB-075 — Configurar Deep Links
 
-- [ ] Scheme.
-- [ ] Parsing.
-- [ ] Navegação para rota correspondente.
-- [ ] Preparar links para módulos específicos.
+- [x] Scheme.
+- [x] Parsing.
+- [x] Navegação para rota correspondente.
+- [x] Preparar links para módulos específicos.
 
 ## MOB-076 — Preparar arquitetura para gestures
 
-- [ ] Definir bibliotecas quando necessárias.
-- [ ] Definir convenções.
-- [ ] Evitar abstrações web inadequadas.
+- [x] Definir bibliotecas quando necessárias.
+- [x] Definir convenções.
+- [x] Evitar abstrações web inadequadas.
+
+> Documentação: [docs/architecture/navigation.md](../../architecture/navigation.md). ADR-0010.
 
 ---

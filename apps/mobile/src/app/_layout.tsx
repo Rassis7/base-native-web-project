@@ -5,6 +5,7 @@ import { StatusBar } from 'expo-status-bar';
 import { useEffect } from 'react';
 import { ActivityIndicator, useColorScheme, View } from 'react-native';
 import { GestureHandlerRootView } from 'react-native-gesture-handler';
+import { SafeAreaProvider } from 'react-native-safe-area-context';
 
 import { configureAuthSession } from '@/modules/auth/bootstrap';
 import { addBreadcrumb, initSentry } from '@/shared/observability';
@@ -49,13 +50,15 @@ export default function RootLayout() {
 
   return (
     <GestureHandlerRootView style={{ flex: 1 }}>
-      <AppProviders>
-        <ThemeProvider value={colorScheme === 'dark' ? DarkTheme : DefaultTheme}>
-          <NavigationBreadcrumbs />
-          <RootNavigator />
-          <StatusBar style="auto" />
-        </ThemeProvider>
-      </AppProviders>
+      <SafeAreaProvider>
+        <AppProviders>
+          <ThemeProvider value={colorScheme === 'dark' ? DarkTheme : DefaultTheme}>
+            <NavigationBreadcrumbs />
+            <RootNavigator />
+            <StatusBar style="auto" />
+          </ThemeProvider>
+        </AppProviders>
+      </SafeAreaProvider>
     </GestureHandlerRootView>
   );
 }

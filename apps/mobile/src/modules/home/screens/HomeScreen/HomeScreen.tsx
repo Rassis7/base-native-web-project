@@ -1,20 +1,21 @@
-import { Link } from 'expo-router';
 import { View } from 'react-native';
 
-import { Text } from '@/shared/design-system';
+import { Button, Text } from '@/shared/design-system';
+import { SafeAreaScreen } from '@/shared/components/safe-area';
+import { navigation } from '@/shared/navigation';
 
 export function HomeScreen() {
   return (
-    <View className="flex-1 items-center justify-center gap-4 bg-white px-6">
-      <Text variant="heading1">Home</Text>
-      <Text variant="body" className="text-gray-600">
-        Bootstrap da plataforma mobile
-      </Text>
-      <Link href="/login">
-        <Text variant="body" weight="semibold" className="text-blue-600">
-          Ir para Login
+    <SafeAreaScreen className="bg-white">
+      <View className="flex-1 items-center justify-center gap-4 px-6">
+        <Text variant="heading1">Home</Text>
+        <Text variant="body" className="text-gray-600">
+          Grupo protegido (app) montado via Expo Router
         </Text>
-      </Link>
-    </View>
+        <Button onPress={() => navigation.present('/settings')}>
+          Abrir Configurações (modal)
+        </Button>
+      </View>
+    </SafeAreaScreen>
   );
 }
