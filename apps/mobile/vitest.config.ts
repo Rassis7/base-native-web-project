@@ -14,6 +14,7 @@ export default defineConfig({
       '@/assets': path.resolve(__dirname, 'assets'),
       '@': path.resolve(__dirname, 'src'),
       'expo-secure-store': path.resolve(__dirname, 'src/test/mocks/expo-secure-store.ts'),
+      'expo-constants': path.resolve(__dirname, 'src/test/mocks/expo-constants.ts'),
       'react-native': path.resolve(__dirname, 'src/test/mocks/react-native.ts'),
     },
   },

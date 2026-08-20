@@ -4,36 +4,38 @@
 
 # Épico 7 — Ambientes
 
+> **Status:** Concluído (2026-08-20).
+
 ## MOB-045 — Configurar ambiente Development
 
-- [ ] API Development.
-- [ ] Identificação do ambiente.
-- [ ] Logs de desenvolvimento.
-- [ ] Configurações específicas.
-- [ ] Build de desenvolvimento.
+- [x] API Development.
+- [x] Identificação do ambiente.
+- [x] Logs de desenvolvimento.
+- [x] Configurações específicas.
+- [x] Build de desenvolvimento.
 
 ## MOB-046 — Configurar ambiente Preview
 
-- [ ] API Preview.
-- [ ] Backend isolado.
-- [ ] Banco isolado.
-- [ ] Analytics isolado.
-- [ ] Sentry identificado como Preview.
-- [ ] Configuração própria do app.
+- [x] API Preview.
+- [x] Backend isolado.
+- [x] Banco isolado.
+- [x] Analytics isolado.
+- [x] Sentry identificado como Preview.
+- [x] Configuração própria do app.
 
 ## MOB-047 — Configurar ambiente Production
 
-- [ ] API Production.
-- [ ] Banco de produção.
-- [ ] Analytics Production.
-- [ ] Sentry Production.
-- [ ] Configurações de release.
+- [x] API Production.
+- [x] Banco de produção.
+- [x] Analytics Production.
+- [x] Sentry Production.
+- [x] Configurações de release.
 
 ## MOB-048 — Configurar Application ID / Bundle Identifier por ambiente
 
-- [ ] Definir identificador Preview.
-- [ ] Definir identificador Production.
-- [ ] Garantir possibilidade de instalação simultânea quando necessário.
+- [x] Definir identificador Preview.
+- [x] Definir identificador Production.
+- [x] Garantir possibilidade de instalação simultânea quando necessário.
 
 ## MOB-049 — Criar módulo central de configuração
 
@@ -48,14 +50,14 @@ config.sentry;
 config.posthog;
 ```
 
-- [ ] Centralizar acesso a variáveis.
-- [ ] Evitar leitura direta de env espalhada pelos módulos.
+- [x] Centralizar acesso a variáveis.
+- [x] Evitar leitura direta de env espalhada pelos módulos.
 
 ## MOB-050 — Validar exposição de variáveis
 
-- [ ] Identificar variáveis embarcadas.
-- [ ] Garantir que somente valores públicos estejam disponíveis.
-- [ ] Documentar explicitamente que secrets não podem ser armazenados no app.
+- [x] Identificar variáveis embarcadas.
+- [x] Garantir que somente valores públicos estejam disponíveis.
+- [x] Documentar explicitamente que secrets não podem ser armazenados no app.
 
 > Consolidar detalhes na **ADR-0005 — Estratégia de ambientes e EAS**.
 

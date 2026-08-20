@@ -6,7 +6,7 @@
 - [x] 04-formularios-validacao
 - [x] 05-gerenciamento-estado
 - [x] 06-autenticacao-sessao
-- [ ] 07-ambientes
+- [x] 07-ambientes
 - [ ] 08-build-distribuicao
 - [ ] 09-observabilidade
 - [ ] 10-analytics-feature-flags

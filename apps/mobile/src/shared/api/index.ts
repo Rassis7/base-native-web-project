@@ -1,4 +1,4 @@
-import { env } from '@/shared/config/env';
+import { config } from '@/shared/config';
 import { ApiClient } from './client';
 import { sessionTokenProvider } from './tokenProvider';
 import type { TokenProvider } from './types';
@@ -14,4 +14,4 @@ export function createApiClient(
   return new ApiClient(baseUrl, tokenProvider);
 }
 
-export const apiClient = createApiClient(env.apiBaseUrl, sessionTokenProvider);
+export const apiClient = createApiClient(config.apiBaseUrl, sessionTokenProvider);
