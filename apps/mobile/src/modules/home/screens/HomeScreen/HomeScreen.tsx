@@ -15,6 +15,9 @@ export function HomeScreen() {
         <Button onPress={() => navigation.present('/settings')}>
           Abrir Configurações (modal)
         </Button>
+        <Button variant="ghost" onPress={() => navigation.push('/history')}>
+          Ver lista virtualizada (FlashList)
+        </Button>
       </View>
     </SafeAreaScreen>
   );

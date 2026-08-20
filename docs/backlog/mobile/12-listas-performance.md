@@ -4,30 +4,34 @@
 
 # Épico 12 — Listas e performance
 
+> **Status:** Concluído (2026-08-20).
+
 ## MOB-077 — Definir padrão para listas pequenas
 
-- [ ] Determinar quando utilizar `ScrollView`.
-- [ ] Documentar limitações.
+- [x] Determinar quando utilizar `ScrollView`.
+- [x] Documentar limitações.
 
 ## MOB-078 — Definir padrão para listas virtualizadas
 
-- [ ] Determinar quando utilizar `FlatList`.
-- [ ] Documentar paginação.
-- [ ] Documentar otimizações básicas.
+- [x] Determinar quando utilizar `FlatList`.
+- [x] Documentar paginação.
+- [x] Documentar otimizações básicas.
 
 ## MOB-079 — Avaliar e configurar FlashList
 
-- [ ] Instalar quando justificado.
-- [ ] Criar exemplo.
-- [ ] Definir critérios para adoção.
-- [ ] Avaliar especialmente chat e grandes históricos.
+- [x] Instalar quando justificado.
+- [x] Criar exemplo.
+- [x] Definir critérios para adoção.
+- [x] Avaliar especialmente chat e grandes históricos.
 
 ## MOB-080 — Criar guidelines de performance de listas
 
-- [ ] Evitar renderização integral de grandes datasets.
-- [ ] Utilizar memoização quando necessária.
-- [ ] Utilizar paginação.
-- [ ] Utilizar keys estáveis.
-- [ ] Criar componentes de item eficientes.
+- [x] Evitar renderização integral de grandes datasets.
+- [x] Utilizar memoização quando necessária.
+- [x] Utilizar paginação.
+- [x] Utilizar keys estáveis.
+- [x] Criar componentes de item eficientes.
+
+> Documentação: [docs/architecture/lists-performance.md](../../architecture/lists-performance.md). ADR-0011.
 
 ---
