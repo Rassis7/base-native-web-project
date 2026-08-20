@@ -4,37 +4,41 @@
 
 # Épico 17 — Segurança e secrets
 
+> **Status:** Concluído (2026-08-20).
+> **Consolidado em:** [docs/architecture/secrets.md](../../architecture/secrets.md) e
+> [ADR-0012 — Segurança e secrets](../../adrs/ADR-0012-seguranca-secrets.md).
+
 ## MOB-138 — Documentar política de secrets
 
-- [ ] Definir o que pode existir no bundle.
-- [ ] Definir o que deve permanecer no backend.
-- [ ] Criar exemplos.
+- [x] Definir o que pode existir no bundle.
+- [x] Definir o que deve permanecer no backend.
+- [x] Criar exemplos.
 
 ## MOB-139 — Auditar configuração por dados sensíveis
 
 Validar ausência de:
 
-- [ ] chaves privadas;
-- [ ] secrets de API;
-- [ ] credenciais de banco;
-- [ ] tokens administrativos;
-- [ ] secrets internos.
+- [x] chaves privadas;
+- [x] secrets de API;
+- [x] credenciais de banco;
+- [x] tokens administrativos;
+- [x] secrets internos.
 
 ## MOB-140 — Criar proteção contra secrets commitados
 
-- [ ] `.gitignore`;
-- [ ] arquivos `.env`;
-- [ ] estratégia de CI;
-- [ ] secret scanning quando disponível.
+- [x] `.gitignore`;
+- [x] arquivos `.env`;
+- [x] estratégia de CI;
+- [x] secret scanning quando disponível.
 
 ## MOB-141 — Criar política de logging seguro
 
 Impedir logs contendo:
 
-- [ ] access tokens;
-- [ ] refresh tokens;
-- [ ] senhas;
-- [ ] headers sensíveis;
-- [ ] payloads privados.
+- [x] access tokens;
+- [x] refresh tokens;
+- [x] senhas;
+- [x] headers sensíveis;
+- [x] payloads privados.
 
 ---
