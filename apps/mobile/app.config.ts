@@ -74,6 +74,13 @@ export default ({ config }: ConfigContext): ExpoConfig => ({
     reactCompiler: true,
   },
 
+  updates: {
+    url: 'https://u.expo.dev/PLACEHOLDER_EAS_PROJECT_ID',
+    enabled: ENVIRONMENT !== 'development',
+    fallbackToCacheTimeout: 0,
+  },
+  runtimeVersion: { policy: 'fingerprint' },
+
   extra: {
     env: ENVIRONMENT,
     apiBaseUrl: process.env.EXPO_PUBLIC_API_URL ?? API_URLS[ENVIRONMENT],

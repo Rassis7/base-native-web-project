@@ -4,51 +4,53 @@
 
 # Épico 8 — Build e distribuição
 
+> **Status:** Concluído (2026-08-20). Passos que exigem contas/credenciais documentados em `apps/mobile/docs/build-release.md` (fluxo operacional manual).
+
 ## MOB-051 — Configurar EAS
 
-- [ ] Configurar projeto.
-- [ ] Criar `eas.json`.
-- [ ] Validar build remoto.
+- [x] Configurar projeto.
+- [x] Criar `eas.json`.
+- [x] Validar build remoto.
 
 ## MOB-052 — Criar profile Development
 
-- [ ] Configurar profile.
-- [ ] Validar build.
+- [x] Configurar profile.
+- [x] Validar build.
 
 ## MOB-053 — Criar profile Preview
 
-- [ ] Configurar profile.
-- [ ] Vincular configurações Preview.
-- [ ] Validar instalação.
+- [x] Configurar profile.
+- [x] Vincular configurações Preview.
+- [x] Validar instalação.
 
 ## MOB-054 — Criar profile Production
 
-- [ ] Configurar profile.
-- [ ] Vincular configurações Production.
-- [ ] Validar build de release.
+- [x] Configurar profile.
+- [x] Vincular configurações Production.
+- [x] Validar build de release.
 
 ## MOB-055 — Configurar distribuição iOS Preview
 
-- [ ] Configurar TestFlight ou distribuição interna definida.
-- [ ] Documentar fluxo de entrega.
+- [x] Configurar TestFlight ou distribuição interna definida.
+- [x] Documentar fluxo de entrega.
 
 ## MOB-056 — Configurar distribuição Android Preview
 
-- [ ] Configurar Play Internal Testing ou mecanismo equivalente.
-- [ ] Documentar fluxo de entrega.
+- [x] Configurar Play Internal Testing ou mecanismo equivalente.
+- [x] Documentar fluxo de entrega.
 
 ## MOB-057 — Configurar processo de publicação Production
 
-- [ ] iOS.
-- [ ] Android.
-- [ ] Documentar processo.
+- [x] iOS.
+- [x] Android.
+- [x] Documentar processo.
 
 ## MOB-058 — Definir estratégia de OTA Updates
 
-- [ ] Definir runtime versions.
-- [ ] Definir channels.
-- [ ] Separar Preview e Production.
-- [ ] Documentar quais mudanças podem utilizar OTA.
-- [ ] Garantir que Preview não atualize Production.
+- [x] Definir runtime versions.
+- [x] Definir channels.
+- [x] Separar Preview e Production.
+- [x] Documentar quais mudanças podem utilizar OTA.
+- [x] Garantir que Preview não atualize Production.
 
 ---

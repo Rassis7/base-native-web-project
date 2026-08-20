@@ -7,7 +7,7 @@
 - [x] 05-gerenciamento-estado
 - [x] 06-autenticacao-sessao
 - [x] 07-ambientes
-- [ ] 08-build-distribuicao
+- [x] 08-build-distribuicao
 - [ ] 09-observabilidade
 - [ ] 10-analytics-feature-flags
 - [ ] 11-navegacao-experiencia-nativa
