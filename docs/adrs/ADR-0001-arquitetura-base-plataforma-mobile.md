@@ -109,28 +109,28 @@ A Skill do OpenCode deverá conhecer e aplicar traduções conceituais entre Rea
 
 Mapeamentos iniciais:
 
-| Web / HTML | React Native |
-|---|---|
-| `div` | `View` |
-| `section` | `View` |
-| `main` | `View` |
-| `header` | `View` |
-| `footer` | `View` |
-| `span` | `Text` |
-| `p` | `Text` |
-| `h1`–`h6` | `Text` com variante tipográfica |
-| `button` | `Pressable` ou componente `Button` |
-| `a` | `Link` do Expo Router ou `Pressable` |
-| `img` | `Image` |
-| `input` | `TextInput` ou componente `Input` |
-| `textarea` | `TextInput multiline` |
-| `ul` / `ol` | `View` ou lista virtualizada |
-| `li` | `View` / `Text` |
-| `onClick` | `onPress` |
-| `window.location` | Expo Router |
-| React Router | Expo Router |
-| `localStorage` | AsyncStorage ou SecureStore, conforme o dado |
-| CSS overflow scroll | `ScrollView`, `FlatList` ou `FlashList` |
+| Web / HTML          | React Native                                 |
+| ------------------- | -------------------------------------------- |
+| `div`               | `View`                                       |
+| `section`           | `View`                                       |
+| `main`              | `View`                                       |
+| `header`            | `View`                                       |
+| `footer`            | `View`                                       |
+| `span`              | `Text`                                       |
+| `p`                 | `Text`                                       |
+| `h1`–`h6`           | `Text` com variante tipográfica              |
+| `button`            | `Pressable` ou componente `Button`           |
+| `a`                 | `Link` do Expo Router ou `Pressable`         |
+| `img`               | `Image`                                      |
+| `input`             | `TextInput` ou componente `Input`            |
+| `textarea`          | `TextInput multiline`                        |
+| `ul` / `ol`         | `View` ou lista virtualizada                 |
+| `li`                | `View` / `Text`                              |
+| `onClick`           | `onPress`                                    |
+| `window.location`   | Expo Router                                  |
+| React Router        | Expo Router                                  |
+| `localStorage`      | AsyncStorage ou SecureStore, conforme o dado |
+| CSS overflow scroll | `ScrollView`, `FlatList` ou `FlashList`      |
 
 A conversão não deve ser puramente sintática. A Skill deverá considerar diferenças de UX, navegação, teclado, gestures, safe areas, performance de listas e comportamento nativo.
 
@@ -295,92 +295,11 @@ Deve capturar:
 
 Integrações com TanStack Query podem ser utilizadas para melhorar o diagnóstico de erros de API.
 
-## Analytics e Feature Flags
-
-O Expo não será tratado como plataforma de feature flags, analytics ou vault.
-
-Essas responsabilidades serão delegadas a ferramentas especializadas.
-
-Preferência inicial:
-
-- PostHog para analytics e feature flags;
-- Sentry para erros e performance.
-
-LaunchDarkly, Flagsmith ou outras soluções poderão ser consideradas caso exista necessidade futura mais avançada.
-
-## Chat e IA
-
-Como o primeiro caso de uso relevante envolve chat com IA, a arquitetura deve considerar desde cedo:
-
-- streaming de respostas;
-- cancelamento de requests;
-- retry;
-- persistência de conversas;
-- paginação;
-- listas performáticas;
-- estado de envio;
-- mensagens otimistas;
-- tratamento de falha por mensagem;
-- anexos;
-- teclado;
-- safe area;
-- deep links;
-- push notifications.
-
-A camada de UI não deve conhecer detalhes do modelo de IA utilizado.
-
-O backend deve abstrair provedores e modelos sempre que possível.
-
 ## Listas e performance
 
 Para chats e listas extensas, considerar FlashList ou solução equivalente quando houver benefício real.
 
 Evitar renderização ingênua de grandes históricos de mensagens.
-
-## Compartilhamento com Web
-
-Não será adotada a estratégia de transformar o aplicativo em uma WebView genérica.
-
-O compartilhamento preferido será de:
-
-- tipos;
-- schemas;
-- clients;
-- validações;
-- regras de negócio;
-- utilitários;
-- contratos de API;
-- eventualmente tokens de Design System.
-
-A UI pode divergir entre web e mobile quando isso produzir uma experiência melhor.
-
-Um monorepo poderá ser utilizado para viabilizar esse compartilhamento.
-
-## Estrutura conceitual do monorepo
-
-Exemplo:
-
-```text
-apps/
-  web/
-  mobile/
-
-packages/
-  api-client/
-  schemas/
-  domain/
-  design-tokens/
-  config/
-  utils/
-
-docs/
-  adr/
-  architecture/
-  mobile-playbook/
-  ai-skills/
-```
-
-A estrutura definitiva poderá evoluir em ADRs futuras.
 
 ## Skill do OpenCode
 
