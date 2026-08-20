@@ -9,14 +9,10 @@
 - [x] 07-ambientes
 - [x] 08-build-distribuicao
 - [x] 09-observabilidade
-- [ ] 10-analytics-feature-flags
-- [ ] 11-navegacao-experiencia-nativa
-- [ ] 12-listas-performance
-- [ ] 13-chat-ia
-- [ ] 14-compartilhamento-monorepo
-- [ ] 15-traducao-web-react-native
+- [x] 11-navegacao-experiencia-nativa
+- [x] 12-listas-performance
 - [ ] 16-skill-opencode
-- [ ] 17-seguranca-secrets
-- [ ] 18-qualidade-developer-experience
+- [x] 17-seguranca-secrets
+- [x] 18-qualidade-developer-experience
 - [ ] 19-documentacao-plataforma
 - [ ] 20-adrs-complementares
