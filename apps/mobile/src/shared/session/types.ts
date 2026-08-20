@@ -1,4 +1,4 @@
-export interface Session {
+export interface AuthTokens {
   accessToken: string;
   refreshToken: string;
 }

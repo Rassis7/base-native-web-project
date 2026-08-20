@@ -47,7 +47,9 @@ export class ApiClient {
       ...options.headers,
     };
 
-    const accessToken = await this.tokenProvider?.getAccessToken();
+    const accessToken = options.skipAuthHeader
+      ? null
+      : await this.tokenProvider?.getAccessToken();
     if (accessToken) {
       headers.Authorization = `Bearer ${accessToken}`;
     }
@@ -65,7 +67,12 @@ export class ApiClient {
 
     const response = await fetch(`${this.baseUrl}${path}`, init);
 
-    if (response.status === 401 && allowRetry && this.tokenProvider) {
+    if (
+      response.status === 401 &&
+      allowRetry &&
+      this.tokenProvider &&
+      options.skipAuthRetry !== true
+    ) {
       const refreshed = await this.tokenProvider.refreshAccessToken();
       if (refreshed) {
         return this.performRequest<T>(path, options, false);

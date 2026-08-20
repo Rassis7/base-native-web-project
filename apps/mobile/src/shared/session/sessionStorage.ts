@@ -1,38 +1,17 @@
-import * as SecureStore from 'expo-secure-store';
-import { Platform } from 'react-native';
+import { secureStore } from './secureStore';
 
-import type { Session } from './types';
+const REFRESH_TOKEN_KEY = 'auth.refreshToken';
 
-const SESSION_KEY = 'auth.session';
-
-export const sessionStorage = {
-  async load(): Promise<Session | null> {
-    if (Platform.OS === 'web') {
-      return null;
-    }
-
-    const raw = await SecureStore.getItemAsync(SESSION_KEY);
-    if (!raw) {
-      return null;
-    }
-
-    try {
-      return JSON.parse(raw) as Session;
-    } catch {
-      return null;
-    }
+export const refreshTokenStorage = {
+  load(): Promise<string | null> {
+    return secureStore.getItem(REFRESH_TOKEN_KEY);
   },
 
-  async save(session: Session | null): Promise<void> {
-    if (Platform.OS === 'web') {
-      return;
-    }
+  save(refreshToken: string): Promise<void> {
+    return secureStore.setItem(REFRESH_TOKEN_KEY, refreshToken);
+  },
 
-    if (session === null) {
-      await SecureStore.deleteItemAsync(SESSION_KEY);
-      return;
-    }
-
-    await SecureStore.setItemAsync(SESSION_KEY, JSON.stringify(session));
+  remove(): Promise<void> {
+    return secureStore.deleteItem(REFRESH_TOKEN_KEY);
   },
 };

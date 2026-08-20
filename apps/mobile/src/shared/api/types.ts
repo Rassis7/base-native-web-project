@@ -5,6 +5,8 @@ export interface ApiRequestOptions {
   headers?: Record<string, string>;
   body?: unknown;
   signal?: AbortSignal;
+  skipAuthHeader?: boolean;
+  skipAuthRetry?: boolean;
 }
 
 export interface TokenProvider {

@@ -4,8 +4,8 @@
 - [x] 02-arquitetura-modular
 - [x] 03-design-system
 - [x] 04-formularios-validacao
-- [ ] 05-gerenciamento-estado
-- [ ] 06-autenticacao-sessao
+- [x] 05-gerenciamento-estado
+- [x] 06-autenticacao-sessao
 - [ ] 07-ambientes
 - [ ] 08-build-distribuicao
 - [ ] 09-observabilidade

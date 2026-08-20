@@ -1,6 +1,6 @@
 # ADR-0003 — Estratégia de autenticação e sessão
 
-- **Status:** Proposta
+- **Status:** Aceita
 - **Data:** 2026-08-17
 - **Relacionada:** [ADR-0001 — Arquitetura Base da Plataforma Mobile](ADR-0001-arquitetura-base-plataforma-mobile.md)
 - **Backlog:** [Épico 6 — Autenticação e sessão](../backlog/mobile/06-autenticacao-sessao.md)
@@ -25,8 +25,12 @@ O acesso à sessão deve ser encapsulado por um session manager e integrado ao A
 
 A estratégia reduz a exposição de credenciais no dispositivo, mas exige coordenação entre backend, API client, bootstrap da aplicação e tratamento de refresh concorrente.
 
-## Questões para aceitação
+## Decisões de contrato
 
-- definir contrato exato dos endpoints;
-- definir política de expiração e revogação;
-- definir comportamento em múltiplos dispositivos.
+- `POST /auth/login` — recebe credenciais e retorna `{ accessToken, refreshToken }`.
+- `POST /auth/refresh` — recebe `{ refreshToken }` e rotaciona ambos os tokens (`{ accessToken, refreshToken }`).
+- `POST /auth/logout` — revoga a sessão no backend (204).
+- Access token: curta duração, mantido exclusivamente em memória (Jotai default store).
+- Refresh token: persistido exclusivamente no Expo SecureStore sob a chave `auth.refreshToken`.
+- Refresh é acionado por `401` no API client e faz replay da requisição original; single-flight evita renovações simultâneas.
+- Falha definitiva no refresh invalida a sessão local.

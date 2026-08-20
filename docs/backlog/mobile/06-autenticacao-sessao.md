@@ -6,63 +6,63 @@
 
 ## MOB-037 — Configurar Expo SecureStore
 
-- [ ] Criar wrapper de armazenamento seguro.
-- [ ] Implementar leitura.
-- [ ] Implementar escrita.
-- [ ] Implementar remoção.
+- [x] Criar wrapper de armazenamento seguro.
+- [x] Implementar leitura.
+- [x] Implementar escrita.
+- [x] Implementar remoção.
 
 ## MOB-038 — Implementar armazenamento do refresh token
 
-- [ ] Persistir refresh token somente em SecureStore.
-- [ ] Remover token em logout/revogação.
-- [ ] Não expor refresh token a componentes visuais.
+- [x] Persistir refresh token somente em SecureStore.
+- [x] Remover token em logout/revogação.
+- [x] Não expor refresh token a componentes visuais.
 
 ## MOB-039 — Implementar gerenciamento do access token em memória
 
-- [ ] Criar session manager.
-- [ ] Evitar persistência desnecessária do access token.
-- [ ] Integrar com API client.
+- [x] Criar session manager.
+- [x] Evitar persistência desnecessária do access token.
+- [x] Integrar com API client.
 
 ## MOB-040 — Implementar fluxo de login
 
 No módulo `auth`:
 
-- [ ] Autenticar usuário.
-- [ ] Receber access token.
-- [ ] Receber refresh token.
-- [ ] Persistir refresh token.
-- [ ] Inicializar sessão.
-- [ ] Separar Screen, hook/controller e service.
+- [x] Autenticar usuário.
+- [x] Receber access token.
+- [x] Receber refresh token.
+- [x] Persistir refresh token.
+- [x] Inicializar sessão.
+- [x] Separar Screen, hook/controller e service.
 
 ## MOB-041 — Implementar refresh automático de sessão
 
-- [ ] Detectar access token expirado.
-- [ ] Chamar endpoint de refresh.
-- [ ] Atualizar access token.
-- [ ] Atualizar refresh token rotacionado.
-- [ ] Reexecutar request original quando aplicável.
+- [x] Detectar access token expirado.
+- [x] Chamar endpoint de refresh.
+- [x] Atualizar access token.
+- [x] Atualizar refresh token rotacionado.
+- [x] Reexecutar request original quando aplicável.
 
 ## MOB-042 — Tratar concorrência durante refresh
 
-- [ ] Evitar múltiplos refreshes simultâneos.
-- [ ] Enfileirar requests enquanto a sessão é renovada.
-- [ ] Tratar falha definitiva do refresh.
+- [x] Evitar múltiplos refreshes simultâneos.
+- [x] Enfileirar requests enquanto a sessão é renovada.
+- [x] Tratar falha definitiva do refresh.
 
 ## MOB-043 — Implementar logout
 
-- [ ] Revogar sessão no backend.
-- [ ] Limpar SecureStore.
-- [ ] Limpar estado em memória.
-- [ ] Limpar caches sensíveis.
-- [ ] Resetar analytics quando aplicável.
-- [ ] Redirecionar para autenticação.
+- [x] Revogar sessão no backend.
+- [x] Limpar SecureStore.
+- [x] Limpar estado em memória.
+- [x] Limpar caches sensíveis.
+- [x] Resetar analytics quando aplicável.
+- [x] Redirecionar para autenticação.
 
 ## MOB-044 — Implementar bootstrap/restauração de sessão
 
-- [ ] Verificar refresh token ao iniciar app.
-- [ ] Restaurar sessão quando válida.
-- [ ] Tratar sessão inválida.
-- [ ] Direcionar usuário corretamente.
+- [x] Verificar refresh token ao iniciar app.
+- [x] Restaurar sessão quando válida.
+- [x] Tratar sessão inválida.
+- [x] Direcionar usuário corretamente.
 
 > Detalhamento definitivo deve ser consolidado na **ADR-0003 — Estratégia de autenticação e sessão**.
 

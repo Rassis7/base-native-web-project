@@ -1,34 +1,25 @@
-import { useAtom, useSetAtom } from 'jotai';
+import { useAtomValue } from 'jotai';
 import { useCallback } from 'react';
 
-import { sessionStorage, type Session } from '@/shared/session';
+import type { AuthTokens } from '@/shared/session';
 
 import { sessionAtom, sessionHydratedAtom } from './sessionAtom';
+import { sessionManager } from './sessionManager';
 
 export function useSession() {
-  const [session, setSession] = useAtom(sessionAtom);
-  const setHydrated = useSetAtom(sessionHydratedAtom);
+  const accessToken = useAtomValue(sessionAtom);
+  const hydrated = useAtomValue(sessionHydratedAtom);
 
-  const hydrate = useCallback(async () => {
-    const stored = await sessionStorage.load();
-    if (stored) {
-      setSession(stored);
-    }
-    setHydrated(true);
-  }, [setSession, setHydrated]);
+  const hydrate = useCallback(() => sessionManager.hydrate(), []);
+  const signIn = useCallback((tokens: AuthTokens) => sessionManager.setTokens(tokens), []);
+  const signOut = useCallback(() => sessionManager.clear(), []);
 
-  const signIn = useCallback(
-    async (next: Session) => {
-      setSession(next);
-      await sessionStorage.save(next);
-    },
-    [setSession],
-  );
-
-  const signOut = useCallback(async () => {
-    setSession(null);
-    await sessionStorage.save(null);
-  }, [setSession]);
-
-  return { session, hydrate, signIn, signOut };
+  return {
+    accessToken,
+    isAuthenticated: accessToken !== null,
+    hydrated,
+    hydrate,
+    signIn,
+    signOut,
+  };
 }

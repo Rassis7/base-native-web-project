@@ -1,2 +1,3 @@
-export { sessionStorage } from './sessionStorage';
-export type { Session } from './types';
+export { secureStore } from './secureStore';
+export { refreshTokenStorage } from './sessionStorage';
+export type { AuthTokens } from './types';

@@ -10,8 +10,8 @@ export function useLogin() {
 
   return useMutation({
     mutationFn: (credentials: LoginCredentials) => AuthService.login(credentials),
-    onSuccess: (session) => {
-      void signIn(session);
+    onSuccess: (tokens) => {
+      void signIn(tokens);
     },
   });
 }
