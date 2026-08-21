@@ -8,6 +8,7 @@
 ## Important note on status
 
 - **Accepted** = canonical decision. **Proposed** = under evaluation (treat with caution).
+- **Rejected** = decision discarded; the record stays for history (e.g. ADR-0014).
 - **Proposed ≠ not implemented.** Some Proposed ADRs are already **implemented in code**
   (e.g. ADR-0008 — the Skill is delivered; ADR-0009 — the modular structure is the codebase
   basis). Check the code before discarding an ADR because it is Proposed.
@@ -29,7 +30,7 @@
 | 0011 | Lists and performance | **Accepted** | FlashList/DataList, pagination, stable keys. |
 | 0012 | Security and secrets | **Accepted** | Only `EXPO_PUBLIC_*` in the bundle; `safeLog`; gitleaks in CI. |
 | 0013 | Quality and Developer Experience | **Accepted** | ESLint/Prettier/TS strict/`validate`; CI with gitleaks. |
-| 0014 | API backend and type-safe contracts (ts-rest + Fastify) | Proposed | `apps/api` with Fastify (brought as-is: zod + Prisma + Redis); contracts seed in `@base/contracts` (`packages/contracts`); ts-rest adoption incremental. |
+| 0014 | API backend and type-safe contracts (ts-rest + Fastify) | **Rejeitada** | Rejected. ts-rest was discarded; the contracts live in `@base/contracts` (`packages/contracts`) as a **zod-only single source of truth**, consumed directly by `apps/api` and `apps/mobile`. |
 
 > Always confirm the **header of the ADR file** (now archived in git history), not an index that
 > may drift. ADR-0001 is always the canonical source; on conflict, the ADR wins.

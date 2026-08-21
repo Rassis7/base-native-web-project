@@ -1,7 +1,7 @@
 # Stack da API (`apps/api`) — Contexto para IA
 
 > Full stack, key dependencies and scripts. Source: `apps/api/package.json`, `docker-compose.yml`,
-> `vitest.config.ts`, ADR-0014. Verify versions against `apps/api/package.json`
+> `vitest.config.ts`. Verify versions against `apps/api/package.json`
 > (see [`maintenance.md`](./maintenance.md)).
 
 ## Runtime and framework

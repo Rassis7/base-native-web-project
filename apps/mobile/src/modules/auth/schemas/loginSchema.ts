@@ -1,8 +1,6 @@
-import { z } from "zod";
+import type { LoginInput } from "@base/contracts";
+import { loginInputSchema } from "@base/contracts";
 
-export const loginSchema = z.object({
-  email: z.string().min(1, "Informe seu e-mail").email("E-mail inválido"),
-  password: z.string().min(1, "Informe sua senha"),
-});
+export const loginSchema = loginInputSchema;
 
-export type LoginFormValues = z.infer<typeof loginSchema>;
+export type LoginFormValues = LoginInput;

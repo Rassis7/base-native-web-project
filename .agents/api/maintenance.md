@@ -1,6 +1,6 @@
 # Documentation maintenance checklist — API (`apps/api`)
 
-> Keeps this documentation (`.agents/api/*`, ADR-0014) **in sync with the code**. Documentation
+> Keeps this documentation (`.agents/api/*`) **in sync with the code**. Documentation
 > that drifts misleads AI agents. Run the checks below and fix any divergence.
 
 | Item | How to verify | Frequency |
@@ -12,7 +12,7 @@
 | **Auth model** | [`flows.md`](./flows.md) token model vs `src/modules/auth` (rotation, reuse detection). | When changing auth |
 | **Internal links** | Verify all relative links in the docs resolve. | Monthly |
 | **Secrets audit** | Run the audit grep from [`secrets.md`](./secrets.md) over `apps/api/src`, `*.ts`; ensure only `PLACEHOLDER_*`/examples. | Pre-release / monthly |
-| **ADR-0014 status** | Keep the contract/ts-rest state in ADR-0014 in sync with `packages/contracts` and `apps/api`. | Every contract change |
+| **Contracts** | Keep the contract state (ADR-0014 **Rejected**; `@base/contracts` in `packages/contracts`) in sync with `apps/api` and `apps/mobile`. | Every contract change |
 
 ## Golden rule
 

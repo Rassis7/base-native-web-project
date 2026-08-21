@@ -1,7 +1,7 @@
 # Monorepo — Contexto para IA
 
 > Estrutura do monorepo, workspaces e integração contínua. Fonte: root `package.json`,
-> `package-lock.json`, `.github/workflows/ci.yml`, ADR-0002/ADR-0014.
+> `package-lock.json`, `.github/workflows/ci.yml`, ADR-0002.
 
 ## Layout
 
@@ -13,7 +13,7 @@ base-native-web-project/
 │   ├── mobile/       # app React Native/Expo (@base/mobile)
 │   └── api/          # backend Fastify (@base/api) — trazido como base
 ├── packages/
-│   └── contracts/    # semente de contratos compartilhados (@base/contracts)
+│   └── contracts/    # fonte de verdade única dos contratos (@base/contracts)
 ├── package.json      # workspaces + scripts root
 └── package-lock.json # lockfile canônico (root-only)
 ```
@@ -37,6 +37,7 @@ O root `package.json` declara:
 
 | Script | Equivalente por workspace |
 |---|---|
+| `build:contracts` | `npm run build` (@base/contracts) |
 | `dev:mobile` / `dev:api` | `npm start` / `npm run dev` |
 | `build:api` | `npm run build` (@base/api) |
 | `lint:mobile` / `lint:api` | `npm run lint` |
@@ -45,6 +46,8 @@ O root `package.json` declara:
 | `validate:mobile` / `validate:api` | `npm run validate` |
 
 > Os scripts usam `--workspace=@base/...`. Ex.: `npm run validate:api`.
+> `dev:*`, `build:api`, `typecheck:*`, `test:*` e `validate:*` encadeiam `build:contracts` antes de
+> rodar (o `dist` dos contratos precisa existir para tsc/metro resolver o pacote).
 
 ## CI (`.github/workflows/ci.yml`)
 
@@ -60,10 +63,16 @@ Ambos os jobs instalam na raiz (`npm ci --legacy-peer-deps`, `working-directory:
 
 ## Contratos compartilhados (`packages/contracts`)
 
-Semente do contrato type-safe entre API e front (`@base/contracts`). Hoje exporta
-`userResponseSchema` (Zod) + tipo `UserResponse`. É o embrião da adoção incremental de **ts-rest**
-(ADR-0014): a API segue Fastify + zod por enquanto; o contrato será a fonte de verdade à medida
-que for escalado para `auth`/`users`.
+Fonte de verdade única e type-safe da comunicação front/back (`@base/contracts`). Separa os
+schemas por domínio (`src/users.schema.ts`, `src/auth.schema.ts`) e os reexporta num barrel
+(`src/index.ts`). **Não usa ts-rest** (ADR-0014 rejeitada): a API segue Fastify + zod e consome os
+schemas diretamente; `apps/api` (schemas `auth`/`users`) e `apps/mobile` (login, sessão) importam
+do mesmo pacote — se um contrato mudar, ambos devem mudar juntos.
+
+- O pacote emite `dist/` (`npm run build:contracts`) e os `exports`/`main`/`types` apontam para
+  `dist` — necessário para o build (`tsc`) do `apps/api`. Dev (tsx/metro) lê o `dist` normalmente.
+- `prepare` reconstrói o `dist` no `npm install`; os scripts root e os `pre*` dos apps já encadeiam
+  o build dos contratos (veja a tabela de scripts).
 
 ## Convenções
 

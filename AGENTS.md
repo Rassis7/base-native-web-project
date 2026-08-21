@@ -9,7 +9,8 @@ Read it before writing or changing code. Detail lives in `.agents/`; the rule *h
 A reusable mobile platform (not an isolated app) built on React Native + Expo SDK 57,
 developed heavily with AI assistance, with clear separation of responsibilities and a
 familiarity path for React Web developers. The monorepo has `apps/mobile` (React Native),
-`apps/api` (Fastify backend, ADR-0014) and `packages/contracts` (seed of shared contracts).
+`apps/api` (Fastify backend) and `packages/contracts` (single source of truth for the
+front/back contracts, `@base/contracts`).
 The layout anticipates `apps/web` (see Monorepo).
 
 ## Source-of-truth hierarchy

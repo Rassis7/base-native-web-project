@@ -1,7 +1,7 @@
 # Code standards da API (`apps/api`) — Contexto para IA
 
-> Convenções de escrita para `apps/api/src`. Refletem o que já está no código (ADR-0014) e o
-> espírito modular do monorepo. Em conflito com uma ADR, **a ADR vence**.
+> Convenções de escrita para `apps/api/src`. Refletem o que já está no código (ex-ADR-0014,
+> rejeitada) e o espírito modular do monorepo. Em conflito com uma ADR, **a ADR vence**.
 
 ## Organização de módulos
 

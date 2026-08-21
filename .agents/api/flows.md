@@ -1,7 +1,7 @@
 # Fluxos-Chave da API (`apps/api`) — Contexto para IA
 
 > Diagramas Mermaid dos fluxos centrais. Fonte: `src/modules/auth`, `src/modules/users`
-> (código) e ADR-0003/ADR-0014. Modelo de tokens e formato de erro no fim.
+> (código) e ADR-0003. Modelo de tokens e formato de erro no fim.
 
 ## Modelo de tokens
 

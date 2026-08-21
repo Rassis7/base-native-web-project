@@ -2,7 +2,8 @@
 
 > Deepens the common [`.agents/AGENTS.md`](../AGENTS.md) index and the root
 > [AGENTS.md](../../AGENTS.md). Everything here traces to the ADRs and checks against the code in
-> `apps/api/src/`. The API was brought into the monorepo as-is (see ADR-0014).
+> `apps/api/src/`. The API was brought into the monorepo as-is (former ADR-0014, rejected);
+> contracts come from `@base/contracts`.
 
 ## Layout de código (como está construído)
 

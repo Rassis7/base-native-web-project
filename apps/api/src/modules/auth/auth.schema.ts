@@ -1,35 +1,19 @@
 import { z } from "zod";
-import { userResponseSchema } from "../users/users.schema.js";
 
-export const loginInputSchema = z.object({
-  email: z.string().email().max(255),
-  password: z.string().min(1),
-});
+export {
+  loginInputSchema,
+  loginResponseSchema,
+  meResponseSchema,
+  refreshInputSchema,
+  refreshTokenResponseSchema,
+} from "@base/contracts";
 
-export type LoginInput = z.infer<typeof loginInputSchema>;
-
-export const refreshInputSchema = z
-  .object({
-    refreshToken: z.string().optional(),
-  })
-  .nullable()
-  .optional();
-
-export type RefreshInput = z.infer<typeof refreshInputSchema>;
-
-export const loginResponseSchema = z.object({
-  accessToken: z.string(),
-  refreshToken: z.string(),
-  user: userResponseSchema,
-});
-
-export type LoginResponse = z.infer<typeof loginResponseSchema>;
-
-export const meResponseSchema = userResponseSchema;
-
-export const refreshTokenResponseSchema = loginResponseSchema;
-
-export type RefreshTokenResponse = z.infer<typeof refreshTokenResponseSchema>;
+export type {
+  LoginInput,
+  LoginResponse,
+  RefreshInput,
+  RefreshTokenResponse,
+} from "@base/contracts";
 
 export const tokenPayloadSchema = z.object({
   sub: z.string(),

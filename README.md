@@ -8,7 +8,7 @@ servir de base para novos produtos.
 |---|---|---|---|
 | App mobile | `apps/mobile` | `@base/mobile` | React Native 0.86, Expo SDK 57, Expo Router, TanStack Query, Jotai, NativeWind |
 | API | `apps/api` | `@base/api` | Fastify 5, TypeScript strict, Prisma/PostgreSQL, Redis, Argon2, Zod 4 |
-| Contratos | `packages/contracts` | `@base/contracts` | Zod (semente de contratos type-safe APP ↔ API) |
+| Contratos | `packages/contracts` | `@base/contracts` | Zod — fonte de verdade única dos contratos front/back |
 
 ## Estrutura
 
@@ -17,7 +17,7 @@ servir de base para novos produtos.
 │   ├── mobile/   # React Native/Expo (@base/mobile)
 │   └── api/      # Fastify (@base/api)
 ├── packages/
-│   └── contracts/  # semente ts-rest concorrível com API (ADR-0014)
+│   └── contracts/  # fonte de verdade única dos contratos APP ↔ API (zod)
 ├── .agents/      # documentação de contexto p/ IA (comum, mobile/, api/)
 ├── .github/      # CI (secret-scanning + mobile + api)
 └── package.json  # workspaces npm ["apps/*","packages/*"] — lockfile na raiz
@@ -74,6 +74,7 @@ novo cada item abaixo precisa de revisão:
 
 ## Registro de decisões
 
-Decisões arquiteturais em `.agents/adrs/` (ADR-0014 registra a adoção de `apps/api` e o plano
-incremental de ts-rest). Links relativos nos docs apontam para `.agents/…`; referências antigas a
+Decisões arquiteturais em `.agents/decisions.md` (ADR-0014 sobre ts-rest foi **rejeitada**;
+os contratos vivem em `@base/contracts` e são consumidos por `apps/api` e `apps/mobile`).
+Links relativos nos docs apontam para `.agents/…`; referências antigas a
 `docs/` são resíduo — trate como obsoleto e reporte em `.agents/mobile/maintenance.md`.

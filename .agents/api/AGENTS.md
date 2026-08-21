@@ -19,5 +19,6 @@ to the code under `apps/api/src/`; nothing is invented.
 | [`limits.md`](./limits.md) | Forbidden patterns for the API (secrets, logging payloads, client-side caching, etc.) |
 | [`maintenance.md`](./maintenance.md) | Checklist to keep this documentation and the API code in sync |
 
-> The API was brought into the monorepo as-is — see
-> [`ADR-0014`](../adrs/ADR-0014-api-backend-ts-rest.md). The app package name is `@base/api`.
+> The API was brought into the monorepo as-is (former ADR-0014, now **Rejected** — see
+> [`../decisions.md`](../decisions.md)). Contracts come from `@base/contracts`
+> (`../monorepo.md` → contratos compartilhados). The app package name is `@base/api`.

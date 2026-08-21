@@ -10,8 +10,8 @@ This file only adds app-specific notes that apply inside `apps/api`.
 
 ## Identity
 
-- Workspace name: `@base/api`. Brought into the monorepo as-is
-  (see [`ADR-0014`](../../.agents/adrs/ADR-0014-api-backend-ts-rest.md)).
+- Workspace name: `@base/api`. Brought into the monorepo as-is (former ADR-0014, now rejected —
+  contracts come from `@base/contracts`, see `.agents/monorepo.md`).
 - Swagger/docs at `/docs`; infra routes `GET /health`, `GET /ready`, `GET /`.
 
 ## Rules

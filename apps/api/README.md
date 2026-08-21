@@ -2,8 +2,7 @@
 
 Secure authentication API built with **Fastify 5**, **TypeScript**, **Prisma** (PostgreSQL), **Redis**, and **Argon2**.
 
-Part of the `base-native-web-project` monorepo (workspace `@base/api`). Brought in as-is (see
-`.agents/adrs/ADR-0014-api-backend-ts-rest.md`).
+Part of the `base-native-web-project` monorepo (workspace `@base/api`).
 
 ## Architecture
 
@@ -48,9 +47,9 @@ src/
 
 ## Auth Model
 
-| Token                           | Storage                                   | TTL    | Purpose            |
-| ------------------------------- | ----------------------------------------- | ------ | ------------------ |
-| **Access Token** (JWT)          | `Authorization: Bearer` header (memory)   | 15 min | Stateless API auth |
+| Token                           | Storage                                                                   | TTL    | Purpose            |
+| ------------------------------- | ------------------------------------------------------------------------- | ------ | ------------------ |
+| **Access Token** (JWT)          | `Authorization: Bearer` header (memory)                                   | 15 min | Stateless API auth |
 | **Refresh Token** (opaque UUID) | `refresh_token` httpOnly cookie (web) OR `{ refreshToken }` body (native) | 7 days | Session rotation   |
 
 ### Token Rotation
@@ -68,19 +67,19 @@ src/
 
 All module routes live under the `/api/v1` prefix (`POST /api/v1/auth/login`, ...).
 
-| Method | Path                         | Auth      | Description                              |
-| ------ | ---------------------------- | --------- | ---------------------------------------- |
-| `POST` | `/api/v1/auth/login`         | No        | Login with email + password              |
-| `GET`  | `/api/v1/auth/me`            | Bearer    | Get current user profile                 |
-| `POST` | `/api/v1/auth/refresh`       | Cookie OR body | Rotate refresh token (hybrid transport) |
-| `POST` | `/api/v1/auth/logout`        | Cookie OR body | Revoke session                       |
+| Method | Path                   | Auth           | Description                             |
+| ------ | ---------------------- | -------------- | --------------------------------------- |
+| `POST` | `/api/v1/auth/login`   | No             | Login with email + password             |
+| `GET`  | `/api/v1/auth/me`      | Bearer         | Get current user profile                |
+| `POST` | `/api/v1/auth/refresh` | Cookie OR body | Rotate refresh token (hybrid transport) |
+| `POST` | `/api/v1/auth/logout`  | Cookie OR body | Revoke session                          |
 
 ### Users
 
-| Method | Path                                | Auth   | Description          |
-| ------ | ----------------------------------- | ------ | -------------------- |
-| `POST` | `/api/v1/users/register`            | No     | Register new account |
-| `PUT`  | `/api/v1/users/change-password`     | Bearer | Change password      |
+| Method | Path                            | Auth   | Description          |
+| ------ | ------------------------------- | ------ | -------------------- |
+| `POST` | `/api/v1/users/register`        | No     | Register new account |
+| `PUT`  | `/api/v1/users/change-password` | Bearer | Change password      |
 
 ### System
 

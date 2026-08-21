@@ -4,7 +4,9 @@
   "private": true,
   "type": "module",
   "scripts": {
+    "predev": "npm run build --workspace=@base/contracts",
     "dev": "tsx watch --env-file=.env src/app/server.ts",
+    "prebuild": "npm run build --workspace=@base/contracts",
     "build": "tsc -p tsconfig.build.json",
     "start": "node --env-file=.env src/app/server.ts",
     "test": "vitest run",
@@ -24,6 +26,7 @@
     "seed": "tsx prisma/seed.ts"
   },
   "dependencies": {
+    "@base/contracts": "0.1.0",
     "@fastify/cookie": "^11.1.2",
     "@fastify/cors": "^11.3.0",
     "@fastify/helmet": "^13.1.0",

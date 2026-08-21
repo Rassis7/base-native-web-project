@@ -1,4 +1,3 @@
-export interface AuthTokens {
-  accessToken: string;
-  refreshToken: string;
-}
+import type { LoginResponse } from "@base/contracts";
+
+export type AuthTokens = Pick<LoginResponse, "accessToken" | "refreshToken">;
