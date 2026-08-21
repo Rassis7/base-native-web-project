@@ -1,14 +1,59 @@
 import { getDefaultStore } from 'jotai';
+import { Platform } from 'react-native';
 
 import { refreshTokenStorage } from '@/shared/session';
 import { sessionAtom, sessionHydratedAtom, sessionManager } from '@/shared/state';
 
 describe('sessionManager', () => {
   const store = getDefaultStore();
+  const platformOS = Platform.OS;
 
   beforeEach(async () => {
     await sessionManager.clear();
     store.set(sessionHydratedAtom, false);
+  });
+
+  afterEach(() => {
+    Platform.OS = platformOS;
+  });
+
+  describe('web (cookie refresh)', () => {
+    beforeEach(() => {
+      Platform.OS = 'web';
+    });
+
+    it('refreshes via cookie even without a stored refresh token', async () => {
+      sessionManager.configure(async (refreshToken?) => {
+        expect(refreshToken).toBeUndefined();
+        return { accessToken: 'cookie-access', refreshToken: 'cookie-refresh' };
+      });
+
+      const accessToken = await sessionManager.refreshAccessToken();
+
+      expect(accessToken).toBe('cookie-access');
+      expect(store.get(sessionAtom)).toBe('cookie-access');
+    });
+
+    it('clears session when the cookie refresh fails on web', async () => {
+      sessionManager.configure(async () => {
+        throw new Error('cookie refresh failed');
+      });
+
+      await expect(sessionManager.refreshAccessToken()).resolves.toBeNull();
+      expect(store.get(sessionAtom)).toBeNull();
+    });
+
+    it('hydrate attempts a refresh via the cookie on web', async () => {
+      sessionManager.configure(async () => ({
+        accessToken: 'cookie-hydrated',
+        refreshToken: 'cookie-hydrated-rt',
+      }));
+
+      await sessionManager.hydrate();
+
+      expect(store.get(sessionAtom)).toBe('cookie-hydrated');
+      expect(store.get(sessionHydratedAtom)).toBe(true);
+    });
   });
 
   it('stores access token in memory and refresh token in storage', async () => {

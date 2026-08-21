@@ -28,7 +28,7 @@ apps/api/
 │   │   ├── users/         # rotas/schemas/service/controller/repository
 │   │   └── index.ts       # barrel (initUsersRoutes, initAuthRoutes)
 │   └── shared/
-│       ├── errors/        # AppError + subclasses + isAppError
+│       ├── errors/        # AppError + subclasses + isAppError + ErrorHandler
 │       ├── http/          # HTTP_CODE + HttpCode
 │       ├── utils/         # getPackageVersion
 │       └── index.ts       # barrel
@@ -39,8 +39,10 @@ apps/api/
 ## Composition root (`buildApp`)
 
 `src/app/build-app.ts` exporta `buildApp(): FastifyInstance` (e `type AppInstance`). Ele monta,
-em ordem: error-handler → helmet → cors → cookie → jwt → prisma → redis → rate-limit → swagger,
-depois `initUsersRoutes` e `initAuthRoutes`. Define três rotas de infra:
+em ordem: error-handler → helmet → cors → cookie → jwt → prisma → redis → rate-limit,
+depois registra os módulos sob o prefixo **`/api/v1`** (scoped `app.register` — as rotas declaram
+paths relativos como `/auth/login`, `/users/register`) e por fim swagger. Define três rotas de
+infra:
 
 - `GET /health` → `{ status: "ok" }` (liveness, sem dependências).
 - `GET /ready` → `{ status, checks: { database, cache } }` — `200` se conectado, `503` se
@@ -70,8 +72,12 @@ compartilhados). `src/shared` não importa de módulos.
 - **Redis 7 (ioredis)** (`app.redis`, `app.cacheStatus`). `lazyConnect`, degradado em falha;
   usado pelo rate-limit em produção (teste usa store em memória).
 - **JWT** (`@fastify/jwt`) com `JWT_ACCESS_SECRET`; access token no header `Authorization` (15m).
-- **Refresh token** — UUID opaco em cookie httpOnly (`refresh_token`), rotação a cada refresh,
-  detecção de reuse (revoga a família).
+- **Refresh token** — transporte híbrido: cookie httpOnly (`refresh_token`) **ou** body
+  `{ refreshToken }`; rotação a cada refresh, detecção de reuse (revoga a família). Ver
+  `flows.md`.
+- **Erros** — `src/shared/errors/error-handler.ts` expõe a classe `ErrorHandler` (mapeamento
+  central AppError/validação/429/401/500 → `{ code, message }`), ligada pelo plugin
+  `error-handler.ts` via `setErrorHandler`/`setNotFoundHandler`.
 - **Swagger/OpenAPI** em `/docs`, `securityScheme` bearerAuth.
 
 ## Ambientes e configuração

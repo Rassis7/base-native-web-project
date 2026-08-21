@@ -41,8 +41,13 @@ export async function buildApp() {
   await initRedis(app);
   await initRateLimit(app);
 
-  await initUsersRoutes(app);
-  await initAuthRoutes(app);
+  await app.register(
+    async (v1) => {
+      await initUsersRoutes(v1);
+      await initAuthRoutes(v1);
+    },
+    { prefix: "/api/v1" },
+  );
 
   await initSwagger(app);
 

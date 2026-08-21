@@ -20,6 +20,11 @@ describe('AuthService', () => {
     expect(backend.refreshCalls).toBe(1);
   });
 
+  it('refresh without a token relies on the cookie (web flow)', async () => {
+    const tokens = await AuthService.refresh(undefined);
+    expect(tokens).toEqual({ accessToken: 'access-1.rot', refreshToken: 'refresh-1.rot' });
+  });
+
   it('refresh rejects with invalid refresh token', async () => {
     await expect(AuthService.refresh('nope')).rejects.toMatchObject({ status: 401 });
   });

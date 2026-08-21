@@ -8,7 +8,7 @@ import { HTTP_CODE } from "../../shared/http/codes.js";
 const COOKIE_OPTIONS = {
   httpOnly: true,
   sameSite: "lax" as const,
-  path: "/api/auth",
+  path: "/api/v1/auth",
 };
 
 function setRefreshCookie(reply: FastifyReply, token: string) {
@@ -22,10 +22,12 @@ function setRefreshCookie(reply: FastifyReply, token: string) {
 
 function getRefreshToken(request: FastifyRequest): string {
   const { refresh_token } = request.cookies;
-  if (!refresh_token) {
-    throw new UnauthorizedError("No refresh token provided", "MISSING_REFRESH_TOKEN");
-  }
-  return refresh_token;
+  if (refresh_token) return refresh_token;
+
+  const body = request.body as { refreshToken?: string } | undefined;
+  if (body?.refreshToken) return body.refreshToken;
+
+  throw new UnauthorizedError("No refresh token provided", "MISSING_REFRESH_TOKEN");
 }
 
 export async function loginHandler(request: FastifyRequest, reply: FastifyReply): Promise<void> {
@@ -36,6 +38,7 @@ export async function loginHandler(request: FastifyRequest, reply: FastifyReply)
 
   reply.code(HTTP_CODE.OK).send({
     accessToken: result.accessToken,
+    refreshToken: result.refreshToken,
     user: result.user,
   });
 }
@@ -58,14 +61,16 @@ export async function refreshTokenHandler(
 
   reply.code(HTTP_CODE.OK).send({
     accessToken: result.accessToken,
+    refreshToken: result.refreshToken,
     user: result.user,
   });
 }
 
 export async function logoutHandler(request: FastifyRequest, reply: FastifyReply): Promise<void> {
-  const refreshToken = request.cookies.refresh_token;
+  const body = request.body as { refreshToken?: string } | undefined;
+  const refreshToken = request.cookies.refresh_token ?? body?.refreshToken;
   await revokeTokens(request.server.prisma, refreshToken);
 
-  reply.clearCookie("refresh_token", { path: "/api/auth" });
+  reply.clearCookie("refresh_token", { path: "/api/v1/auth" });
   reply.code(HTTP_CODE.NO_CONTENT).send();
 }

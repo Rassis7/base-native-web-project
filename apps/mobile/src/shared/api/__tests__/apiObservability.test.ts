@@ -13,11 +13,11 @@ describe('api observability instrumentation', () => {
   });
 
   it('reports successful requests with safe endpoint, method, status and duration', async () => {
-    await api.post('/auth/logout');
+    await api.post('/api/v1/auth/logout');
 
     expect(reportSpy).toHaveBeenCalledTimes(1);
     const report = reportSpy.mock.calls[0][0];
-    expect(report.url).toBe('/auth/logout');
+    expect(report.url).toBe('/api/v1/auth/logout');
     expect(report.method).toBe('POST');
     expect(report.status).toBe(204);
     expect(report.ok).toBe(true);
@@ -41,7 +41,7 @@ describe('api observability instrumentation', () => {
     }) as typeof fetch;
 
     try {
-      await expect(api.post('/auth/logout')).rejects.toThrow('Network down');
+      await expect(api.post('/api/v1/auth/logout')).rejects.toThrow('Network down');
       expect(reportSpy).toHaveBeenCalledTimes(1);
       const report = reportSpy.mock.calls[0][0];
       expect(report.ok).toBe(false);

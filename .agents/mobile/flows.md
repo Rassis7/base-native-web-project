@@ -16,13 +16,13 @@ sequenceDiagram
 
     UI->>HK: submit(credenciais)
     HK->>SV: login(credenciais)
-    SV->>API: POST /auth/login
+    SV->>API: POST /api/v1/auth/login
     API->>BK: request
-    BK-->>API: AuthTokens {access, refresh}
+    BK-->>API: {accessToken, refreshToken, user}
     API-->>SV: AuthTokens
     SV-->>HK: AuthTokens
     HK->>ST: setTokens(tokens)
-    Note over ST: access → Jotai (memória)<br/>refresh → SecureStore (auth.refreshToken)
+    Note over ST: access → Jotai (memória)<br/>refresh → SecureStore (native) | cookie httpOnly (web)
     HK->>UI: successo
     Note over UI: navigation.replace('/') → grupo (app)
 ```
@@ -32,12 +32,15 @@ sequenceDiagram
 ```mermaid
 flowchart TD
     A[AppProviders monta] --> B[SessionHydrator.hydrate]
-    B --> C{Refresh token em SecureStore?}
-    C -- Sim --> D[AuthService.refresh]
-    D --> E{Sucesso?}
+    B --> D{Platform.OS === web?}
+    D -- Sim --> CW[refresh via cookie httpOnly<br/>POST /api/v1/auth/refresh sem body]
+    D -- Não --> C{Refresh token em SecureStore?}
+    C -- Sim --> N[refresh via body { refreshToken }]
+    C -- Não --> G
+    CW --> E{Sucesso?}
+    N --> E
     E -- Sim --> F[Armazena access em memória]
     E -- Não --> G[clear sessão]
-    C -- Não --> G
     G --> H[Redireciona para /login]
     F --> I[App autenticado]
     B --> J[mark hydrated = true]
@@ -58,7 +61,8 @@ sequenceDiagram
     BK-->>API: 401
     API->>SM: refreshAccessToken()
     Note over SM: refreshPromise único (single-flight)
-    SM->>SV: POST /auth/refresh (skipAuthHeader)
+    SM->>SV: POST /api/v1/auth/refresh (skipAuthHeader)
+    Note over SM: native → body { refreshToken } (SecureStore)<br/>web → sem body (cookie httpOnly)
     SV->>BK: refresh
     BK-->>SV: novos tokens
     SV-->>SM: tokens (rotação)
@@ -103,7 +107,7 @@ sequenceDiagram
 
     C->>HK: logout()
     HK->>SV: logout()
-    SV->>API: POST /auth/logout (skipAuthRetry)
+    SV->>API: POST /api/v1/auth/logout (skipAuthRetry)
     API->>BK: revoga no backend
     BK-->>API: 204
     HK->>ST: clear() (limpa memória + SecureStore)

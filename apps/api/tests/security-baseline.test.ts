@@ -76,8 +76,8 @@ describe("security baseline", () => {
 
       const res = await app.inject({ method: "GET", url: "/test-app-error" });
       expect(res.statusCode).toBe(400);
-      const body = res.json<{ error: string; message: string }>();
-      expect(body.error).toBe("INVALID_INPUT");
+      const body = res.json<{ code: string; message: string }>();
+      expect(body.code).toBe("INVALID_INPUT");
       expect(body.message).toBe("invalid input");
     });
 
@@ -91,8 +91,8 @@ describe("security baseline", () => {
 
       const res = await app.inject({ method: "GET", url: "/test-conflict" });
       expect(res.statusCode).toBe(409);
-      const body = res.json<{ error: string }>();
-      expect(body.error).toBe("CONFLICT");
+      const body = res.json<{ code: string }>();
+      expect(body.code).toBe("CONFLICT");
     });
 
     it("returns 500 for unhandled errors", async () => {
@@ -103,8 +103,8 @@ describe("security baseline", () => {
 
       const res = await app.inject({ method: "GET", url: "/test-crash" });
       expect(res.statusCode).toBe(500);
-      const body = res.json<{ error: string; message: string }>();
-      expect(body.error).toBe("INTERNAL_SERVER_ERROR");
+      const body = res.json<{ code: string; message: string }>();
+      expect(body.code).toBe("INTERNAL_SERVER_ERROR");
       expect(body.message).toBeDefined();
     });
   });
@@ -114,8 +114,8 @@ describe("security baseline", () => {
       app = await build();
       const res = await app.inject({ method: "GET", url: "/nonexistent-route" });
       expect(res.statusCode).toBe(404);
-      const body = res.json<{ error: string; message: string }>();
-      expect(body.error).toBe("NOT_FOUND");
+      const body = res.json<{ code: string; message: string }>();
+      expect(body.code).toBe("NOT_FOUND");
       expect(body.message).toBe("Route not found");
     });
   });

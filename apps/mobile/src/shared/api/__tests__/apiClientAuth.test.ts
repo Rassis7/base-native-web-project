@@ -15,7 +15,7 @@ describe('apiClient auth integration', () => {
   it('replays a 401 request after refreshing the access token', async () => {
     await sessionManager.setTokens({ accessToken: 'expired', refreshToken: 'refresh-1' });
 
-    const me = await apiClient.get<{ id: string }>('/me');
+    const me = await apiClient.get<{ id: string }>('/api/v1/auth/me');
 
     expect(me.id).toBe('user-1');
     expect(backend.refreshCalls).toBe(1);
@@ -27,9 +27,9 @@ describe('apiClient auth integration', () => {
     await sessionManager.setTokens({ accessToken: 'expired', refreshToken: 'refresh-1' });
 
     const results = await Promise.all([
-      apiClient.get<{ id: string }>('/me'),
-      apiClient.get<{ id: string }>('/me'),
-      apiClient.get<{ id: string }>('/me'),
+      apiClient.get<{ id: string }>('/api/v1/auth/me'),
+      apiClient.get<{ id: string }>('/api/v1/auth/me'),
+      apiClient.get<{ id: string }>('/api/v1/auth/me'),
     ]);
 
     expect(results).toHaveLength(3);
@@ -40,14 +40,14 @@ describe('apiClient auth integration', () => {
     await sessionManager.setTokens({ accessToken: 'expired', refreshToken: 'refresh-1' });
 
     await expect(
-      apiClient.get<{ id: string }>('/me', { skipAuthRetry: true }),
+      apiClient.get<{ id: string }>('/api/v1/auth/me', { skipAuthRetry: true }),
     ).rejects.toMatchObject({ status: 401 });
     expect(backend.refreshCalls).toBe(0);
   });
 
   it('skips auth header for refresh-like requests', async () => {
     const tokens = await apiClient.post<{ accessToken: string; refreshToken: string }>(
-      '/auth/refresh',
+      '/api/v1/auth/refresh',
       { refreshToken: 'refresh-1' },
       { skipAuthHeader: true, skipAuthRetry: true },
     );

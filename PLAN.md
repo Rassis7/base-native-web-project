@@ -83,10 +83,10 @@ src/
 - `Session` (userId, refreshToken, refreshFamily, expiresAt, revokedAt) → `sessions`
   (índices em userId, refreshToken, refreshFamily; cascade delete).
 
-### Endpoints
-- Auth: `POST /api/auth/login`, `GET /api/auth/me`, `POST /api/auth/refresh-token`,
-  `POST /api/auth/logout`.
-- Users: `POST /api/users/register`, `PUT /api/users/change-password`.
+### Endpoints (sob prefixo `/api/v1`)
+- Auth: `POST /api/v1/auth/login`, `GET /api/v1/auth/me`, `POST /api/v1/auth/refresh`,
+  `POST /api/v1/auth/logout`.
+- Users: `POST /api/v1/users/register`, `PUT /api/v1/users/change-password`.
 - System: `GET /health`, `GET /ready`, `GET /` (info+version), `GET /docs` (Swagger).
 
 ### Infra

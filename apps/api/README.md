@@ -40,17 +40,18 @@ src/
 │       ├── users.schema.ts
 │       └── users.service.ts
 └── shared/
-    ├── errors/app-error.ts  # Typed AppError hierarchy
-    ├── http/codes.ts        # HTTP status constants
-    └── utils/version.ts     # Package version reader
+    ├── errors/app-error.ts      # Typed AppError hierarchy
+    ├── errors/error-handler.ts  # ErrorHandler class ({ code, message } mapping)
+    ├── http/codes.ts            # HTTP status constants
+    └── utils/version.ts         # Package version reader
 ```
 
 ## Auth Model
 
-| Token                           | Storage                         | TTL    | Purpose            |
-| ------------------------------- | ------------------------------- | ------ | ------------------ |
-| **Access Token** (JWT)          | `Authorization: Bearer` header  | 15 min | Stateless API auth |
-| **Refresh Token** (opaque UUID) | `refresh_token` httpOnly cookie | 7 days | Session rotation   |
+| Token                           | Storage                                   | TTL    | Purpose            |
+| ------------------------------- | ----------------------------------------- | ------ | ------------------ |
+| **Access Token** (JWT)          | `Authorization: Bearer` header (memory)   | 15 min | Stateless API auth |
+| **Refresh Token** (opaque UUID) | `refresh_token` httpOnly cookie (web) OR `{ refreshToken }` body (native) | 7 days | Session rotation   |
 
 ### Token Rotation
 
@@ -58,24 +59,28 @@ src/
 - Old refresh token is immediately revoked
 - If a revoked token is reused: entire family is revoked (reuse detection)
 - Logout clears the cookie and revokes the session
+- Hybrid transport: `POST /api/v1/auth/refresh` accepts **either** the `refresh_token` cookie **or** the `{ refreshToken }` body (cookie takes precedence)
+- `POST /api/v1/auth/login` and `/refresh` return `{ accessToken, refreshToken, user }` in the body (cookie is additionally set for web)
 
 ## API Endpoints
 
 ### Auth
 
-| Method | Path                      | Auth   | Description                 |
-| ------ | ------------------------- | ------ | --------------------------- |
-| `POST` | `/api/auth/login`         | No     | Login with email + password |
-| `GET`  | `/api/auth/me`            | Bearer | Get current user profile    |
-| `POST` | `/api/auth/refresh-token` | Cookie | Rotate refresh token        |
-| `POST` | `/api/auth/logout`        | Cookie | Revoke session              |
+All module routes live under the `/api/v1` prefix (`POST /api/v1/auth/login`, ...).
+
+| Method | Path                         | Auth      | Description                              |
+| ------ | ---------------------------- | --------- | ---------------------------------------- |
+| `POST` | `/api/v1/auth/login`         | No        | Login with email + password              |
+| `GET`  | `/api/v1/auth/me`            | Bearer    | Get current user profile                 |
+| `POST` | `/api/v1/auth/refresh`       | Cookie OR body | Rotate refresh token (hybrid transport) |
+| `POST` | `/api/v1/auth/logout`        | Cookie OR body | Revoke session                       |
 
 ### Users
 
-| Method | Path                         | Auth   | Description          |
-| ------ | ---------------------------- | ------ | -------------------- |
-| `POST` | `/api/users/register`        | No     | Register new account |
-| `PUT`  | `/api/users/change-password` | Bearer | Change password      |
+| Method | Path                                | Auth   | Description          |
+| ------ | ----------------------------------- | ------ | -------------------- |
+| `POST` | `/api/v1/users/register`            | No     | Register new account |
+| `PUT`  | `/api/v1/users/change-password`     | Bearer | Change password      |
 
 ### System
 
@@ -138,12 +143,12 @@ Swagger docs at http://localhost:3000/docs
 
 - Passwords hashed with **Argon2**
 - Access tokens in `Authorization: Bearer` header (never in cookies/body)
-- Refresh tokens in `httpOnly`, `Secure`, `SameSite=Lax` cookies
+- Refresh tokens in `httpOnly`, `Secure`, `SameSite=Lax` cookies (web) or sent in the request body (native, from SecureStore)
 - Rate limiting on all routes (Redis-backed in production)
 - No user enumeration: login returns generic `INVALID_CREDENTIALS` for all failures
-- CORS with explicit origin allowlist
+- CORS with explicit origin allowlist (`credentials: true`)
 - Helmet security headers
-- Typed error taxonomy (AppError → HTTP)
+- **Centralized** `ErrorHandler` class: every error is a `{ code, message }` envelope (AppError → HTTP)
 
 ## Environment Variables
 

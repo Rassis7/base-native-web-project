@@ -88,12 +88,15 @@ then Backend.
 ### Authentication and session
 
 - **Access token**: short-lived, **memory only** (Jotai `sessionAtom`), never persisted.
-- **Refresh token**: **only in Expo SecureStore** (`@/shared/session/secureStore`, key
-  `auth.refreshToken`); never AsyncStorage or env vars.
+- **Refresh token** — transport híbrido (`POST /api/v1/auth/refresh` aceita cookie **ou** body
+  `{ refreshToken }`): native armazena em Expo SecureStore (`@/shared/session/secureStore`, key
+  `auth.refreshToken`) e envia no body; web vive em **cookie httpOnly** setado pela API e envia sem
+  body (`credentials: 'include'`). Nunca AsyncStorage, localStorage ou env vars.
 - On **401**, the apiClient refreshes via sessionManager (single-flight, single `refreshPromise`)
   and **replays the original request once**; a definitive failure clears the session.
 - Auth guards live in route-group layouts, **never in Screens**. Logout uses `navigation.replace`.
-- On web (`Platform.OS === 'web'`), SecureStore and the token provider are no-ops.
+- The token provider is active on **all platforms**; `secureStore` stays a no-op on web (session
+  via cookie).
 
 ### Navigation and native experience
 

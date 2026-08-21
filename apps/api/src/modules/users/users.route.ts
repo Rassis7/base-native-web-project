@@ -7,7 +7,7 @@ import { authGuard } from "../auth/auth.guard.js";
 export async function initUsersRoutes(app: FastifyInstance) {
   app.withTypeProvider<ZodTypeProvider>().route({
     method: "POST",
-    url: "/api/users/register",
+    url: "/users/register",
     schema: {
       tags: ["Users"],
       description: "Register a new user account.",
@@ -21,7 +21,7 @@ export async function initUsersRoutes(app: FastifyInstance) {
 
   app.withTypeProvider<ZodTypeProvider>().route({
     method: "PUT",
-    url: "/api/users/change-password",
+    url: "/users/change-password",
     preHandler: [authGuard],
     schema: {
       tags: ["Users"],

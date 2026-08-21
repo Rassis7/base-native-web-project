@@ -40,6 +40,10 @@
 
 - Centralizados em `src/shared/errors` (`AppError` + `BadRequestError`, `UnauthorizedError`,
   `ForbiddenError`, `NotFoundError`, `ConflictError`, `TooManyRequestsError`, `isAppError`).
+- **`ErrorHandler`** (`src/shared/errors/error-handler.ts`) é a classe centralizadora que mapeia
+  qualquer erro → resposta **sempre `{ code, message }`** (AppError usa `.code`/`.statusCode`,
+  validação → 400, 429 → `TOO_MANY_REQUESTS`, 401 → `UNAUTHORIZED`, fallback → 500
+  `INTERNAL_SERVER_ERROR`, not-found → 404 `NOT_FOUND`). Ligada no plugin `error-handler.ts`.
 - HTTP codes via `HTTP_CODE` (`src/shared/http`). Nunca `res.status(500)` ad hoc — use o
   error-handler global.
 

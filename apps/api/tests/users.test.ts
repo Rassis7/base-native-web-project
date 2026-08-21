@@ -9,7 +9,7 @@ function uniqueEmail() {
 async function registerUser(app: FastifyInstance, email: string, password = "StrongPass1!", name = "Test") {
   const res = await app.inject({
     method: "POST",
-    url: "/api/users/register",
+    url: "/api/v1/users/register",
     payload: { email, password, name },
   });
   if (res.statusCode !== 201) {
@@ -21,13 +21,13 @@ async function registerUser(app: FastifyInstance, email: string, password = "Str
 async function login(app: FastifyInstance, email: string, password: string) {
   const res = await app.inject({
     method: "POST",
-    url: "/api/auth/login",
+    url: "/api/v1/auth/login",
     payload: { email, password },
   });
   return res;
 }
 
-describe("POST /api/users/register", () => {
+describe("POST /api/v1/users/register", () => {
   let app: FastifyInstance;
 
   beforeAll(async () => {
@@ -47,7 +47,7 @@ describe("POST /api/users/register", () => {
   it("registers a new user and returns 201 without password", async () => {
     const res = await app.inject({
       method: "POST",
-      url: "/api/users/register",
+      url: "/api/v1/users/register",
       payload: {
         email: uniqueEmail(),
         password: "StrongPass1!",
@@ -83,7 +83,7 @@ describe("POST /api/users/register", () => {
 
     const res = await app.inject({
       method: "POST",
-      url: "/api/users/register",
+      url: "/api/v1/users/register",
       payload: {
         email: inputEmail,
         password: "StrongPass1!",
@@ -101,25 +101,25 @@ describe("POST /api/users/register", () => {
 
     await app.inject({
       method: "POST",
-      url: "/api/users/register",
+      url: "/api/v1/users/register",
       payload: { email: dupEmail, password: "StrongPass1!", name: "First" },
     });
 
     const res = await app.inject({
       method: "POST",
-      url: "/api/users/register",
+      url: "/api/v1/users/register",
       payload: { email: dupEmail, password: "StrongPass1!", name: "Second" },
     });
 
     expect(res.statusCode).toBe(409);
-    const body = res.json<{ error: string; message: string }>();
-    expect(body.error).toBe("EMAIL_IN_USE");
+    const body = res.json<{ code: string; message: string }>();
+    expect(body.code).toBe("EMAIL_IN_USE");
   });
 
   it("returns 400 for invalid email format", async () => {
     const res = await app.inject({
       method: "POST",
-      url: "/api/users/register",
+      url: "/api/v1/users/register",
       payload: { email: "notanemail", password: "StrongPass1!", name: "Test" },
     });
     expect(res.statusCode).toBe(400);
@@ -128,7 +128,7 @@ describe("POST /api/users/register", () => {
   it("returns 400 when password is too short", async () => {
     const res = await app.inject({
       method: "POST",
-      url: "/api/users/register",
+      url: "/api/v1/users/register",
       payload: { email: uniqueEmail(), password: "short", name: "Test" },
     });
     expect(res.statusCode).toBe(400);
@@ -138,7 +138,7 @@ describe("POST /api/users/register", () => {
     const longPass = "A".repeat(73);
     const res = await app.inject({
       method: "POST",
-      url: "/api/users/register",
+      url: "/api/v1/users/register",
       payload: { email: uniqueEmail(), password: longPass, name: "Test" },
     });
     expect(res.statusCode).toBe(400);
@@ -147,7 +147,7 @@ describe("POST /api/users/register", () => {
   it("returns 400 when name is empty", async () => {
     const res = await app.inject({
       method: "POST",
-      url: "/api/users/register",
+      url: "/api/v1/users/register",
       payload: { email: uniqueEmail(), password: "StrongPass1!", name: "" },
     });
     expect(res.statusCode).toBe(400);
@@ -156,14 +156,14 @@ describe("POST /api/users/register", () => {
   it("returns 400 when required fields are missing", async () => {
     const res = await app.inject({
       method: "POST",
-      url: "/api/users/register",
+      url: "/api/v1/users/register",
       payload: { email: uniqueEmail() },
     });
     expect(res.statusCode).toBe(400);
   });
 });
 
-describe("PUT /api/users/change-password", () => {
+describe("PUT /api/v1/users/change-password", () => {
   let app: FastifyInstance;
 
   beforeAll(async () => {
@@ -190,7 +190,7 @@ describe("PUT /api/users/change-password", () => {
 
     const res = await app.inject({
       method: "PUT",
-      url: "/api/users/change-password",
+      url: "/api/v1/users/change-password",
       headers: { authorization: `Bearer ${accessToken}` },
       payload: { currentPassword: password, newPassword: "NewStrongPass2!" },
     });
@@ -209,12 +209,12 @@ describe("PUT /api/users/change-password", () => {
   it("returns 401 without authentication", async () => {
     const res = await app.inject({
       method: "PUT",
-      url: "/api/users/change-password",
+      url: "/api/v1/users/change-password",
       payload: { currentPassword: "OldPass1!", newPassword: "NewPass2!" },
     });
 
     expect(res.statusCode).toBe(401);
-    expect(res.json<{ error: string }>().error).toBe("MISSING_TOKEN");
+    expect(res.json<{ code: string }>().code).toBe("MISSING_TOKEN");
   });
 
   it("returns 401 when current password is wrong", async () => {
@@ -227,13 +227,13 @@ describe("PUT /api/users/change-password", () => {
 
     const res = await app.inject({
       method: "PUT",
-      url: "/api/users/change-password",
+      url: "/api/v1/users/change-password",
       headers: { authorization: `Bearer ${accessToken}` },
       payload: { currentPassword: "WrongPass99!", newPassword: "NewPass2!" },
     });
 
     expect(res.statusCode).toBe(401);
-    expect(res.json<{ error: string }>().error).toBe("INVALID_CURRENT_PASSWORD");
+    expect(res.json<{ code: string }>().code).toBe("INVALID_CURRENT_PASSWORD");
   });
 
   it("returns 400 when new password is same as current", async () => {
@@ -246,13 +246,13 @@ describe("PUT /api/users/change-password", () => {
 
     const res = await app.inject({
       method: "PUT",
-      url: "/api/users/change-password",
+      url: "/api/v1/users/change-password",
       headers: { authorization: `Bearer ${accessToken}` },
       payload: { currentPassword: password, newPassword: password },
     });
 
     expect(res.statusCode).toBe(400);
-    expect(res.json<{ error: string }>().error).toBe("SAME_PASSWORD");
+    expect(res.json<{ code: string }>().code).toBe("SAME_PASSWORD");
   });
 
   it("returns 400 when new password is too short", async () => {
@@ -265,7 +265,7 @@ describe("PUT /api/users/change-password", () => {
 
     const res = await app.inject({
       method: "PUT",
-      url: "/api/users/change-password",
+      url: "/api/v1/users/change-password",
       headers: { authorization: `Bearer ${accessToken}` },
       payload: { currentPassword: password, newPassword: "short" },
     });
@@ -283,7 +283,7 @@ describe("PUT /api/users/change-password", () => {
 
     const res = await app.inject({
       method: "PUT",
-      url: "/api/users/change-password",
+      url: "/api/v1/users/change-password",
       headers: { authorization: `Bearer ${accessToken}` },
       payload: { currentPassword: password },
     });

@@ -24,7 +24,7 @@ const uniqueEmail = () =>
 async function registerUser(email: string, password = "StrongPass1!", name = "Test") {
   const res = await app.inject({
     method: "POST",
-    url: "/api/users/register",
+    url: "/api/v1/users/register",
     payload: { email, password, name },
   });
   if (res.statusCode !== 201) {
@@ -36,7 +36,7 @@ async function registerUser(email: string, password = "StrongPass1!", name = "Te
 async function login(email: string, password: string) {
   return app.inject({
     method: "POST",
-    url: "/api/auth/login",
+    url: "/api/v1/auth/login",
     payload: { email, password },
   });
 }
@@ -51,20 +51,32 @@ function extractRefreshCookie(res: Awaited<ReturnType<typeof login>>): string {
 async function refreshWithCookie(refreshCookie: string) {
   return app.inject({
     method: "POST",
-    url: "/api/auth/refresh-token",
+    url: "/api/v1/auth/refresh",
     headers: { cookie: refreshCookie },
+  });
+}
+
+function refreshTokenFromCookie(res: Awaited<ReturnType<typeof login>>): string {
+  return extractRefreshCookie(res).split("=")[1];
+}
+
+async function refreshWithBody(refreshToken: string, extra: Record<string, unknown> = {}) {
+  return app.inject({
+    method: "POST",
+    url: "/api/v1/auth/refresh",
+    payload: { refreshToken, ...extra },
   });
 }
 
 async function logoutWithCookie(refreshCookie: string) {
   return app.inject({
     method: "POST",
-    url: "/api/auth/logout",
+    url: "/api/v1/auth/logout",
     headers: { cookie: refreshCookie },
   });
 }
 
-describe("POST /api/auth/login", () => {
+describe("POST /api/v1/auth/login", () => {
   it("logs in with valid credentials and returns access token + user", async () => {
     const email = uniqueEmail();
     const password = "StrongPass1!";
@@ -75,13 +87,16 @@ describe("POST /api/auth/login", () => {
     expect(res.statusCode).toBe(200);
     const body = res.json<{
       accessToken: string;
+      refreshToken: string;
       user: { id: string; email: string; name: string; active: boolean };
     }>();
     expect(typeof body.accessToken).toBe("string");
+    expect(typeof body.refreshToken).toBe("string");
     expect(body.accessToken.split(".").length).toBe(3);
     expect(body.user.email).toBe(email);
     expect(body.user.active).toBe(true);
     expect((body.user as Record<string, unknown>).password).toBeUndefined();
+    expect(extractRefreshCookie(res).split("=")[1]).toBe(body.refreshToken);
   });
 
   it("sets refresh_token cookie with secure attributes", async () => {
@@ -102,7 +117,7 @@ describe("POST /api/auth/login", () => {
     const refreshCookie = cookies.find((c) => c.name === "refresh_token");
     expect(refreshCookie).toBeDefined();
     expect(refreshCookie!.httpOnly).toBe(true);
-    expect(refreshCookie!.path).toBe("/api/auth");
+    expect(refreshCookie!.path).toBe("/api/v1/auth");
     expect(refreshCookie!.sameSite).toBe("Lax");
   });
 
@@ -127,11 +142,11 @@ describe("POST /api/auth/login", () => {
 
     const resWrongPass = await login(email, "WrongPass99!");
     expect(resWrongPass.statusCode).toBe(401);
-    expect(resWrongPass.json<{ error: string }>().error).toBe("INVALID_CREDENTIALS");
+    expect(resWrongPass.json<{ code: string }>().code).toBe("INVALID_CREDENTIALS");
 
     const resWrongEmail = await login(uniqueEmail(), password);
     expect(resWrongEmail.statusCode).toBe(401);
-    expect(resWrongEmail.json<{ error: string }>().error).toBe("INVALID_CREDENTIALS");
+    expect(resWrongEmail.json<{ code: string }>().code).toBe("INVALID_CREDENTIALS");
   });
 
   it("returns 401 for inactive account with generic error", async () => {
@@ -148,13 +163,13 @@ describe("POST /api/auth/login", () => {
     const res = await login(email, password);
 
     expect(res.statusCode).toBe(401);
-    expect(res.json<{ error: string }>().error).toBe("INVALID_CREDENTIALS");
+    expect(res.json<{ code: string }>().code).toBe("INVALID_CREDENTIALS");
   });
 
   it("returns 400 for missing fields", async () => {
     const res = await app.inject({
       method: "POST",
-      url: "/api/auth/login",
+      url: "/api/v1/auth/login",
       payload: { email: "missing-pass@example.com" },
     });
     expect(res.statusCode).toBe(400);
@@ -163,14 +178,14 @@ describe("POST /api/auth/login", () => {
   it("returns 400 for invalid email format", async () => {
     const res = await app.inject({
       method: "POST",
-      url: "/api/auth/login",
+      url: "/api/v1/auth/login",
       payload: { email: "notanemail", password: "StrongPass1!" },
     });
     expect(res.statusCode).toBe(400);
   });
 });
 
-describe("GET /api/auth/me", () => {
+describe("GET /api/v1/auth/me", () => {
   it("returns the authenticated user profile", async () => {
     const email = uniqueEmail();
     const password = "StrongPass1!";
@@ -181,7 +196,7 @@ describe("GET /api/auth/me", () => {
 
     const res = await app.inject({
       method: "GET",
-      url: "/api/auth/me",
+      url: "/api/v1/auth/me",
       headers: { authorization: `Bearer ${accessToken}` },
     });
 
@@ -195,17 +210,17 @@ describe("GET /api/auth/me", () => {
   it("returns 401 when no token is provided", async () => {
     const res = await app.inject({
       method: "GET",
-      url: "/api/auth/me",
+      url: "/api/v1/auth/me",
     });
 
     expect(res.statusCode).toBe(401);
-    expect(res.json<{ error: string }>().error).toBe("MISSING_TOKEN");
+    expect(res.json<{ code: string }>().code).toBe("MISSING_TOKEN");
   });
 
   it("returns 401 with malformed Authorization header", async () => {
     const res = await app.inject({
       method: "GET",
-      url: "/api/auth/me",
+      url: "/api/v1/auth/me",
       headers: { authorization: "Token something" },
     });
 
@@ -215,12 +230,12 @@ describe("GET /api/auth/me", () => {
   it("returns 401 with an invalid token", async () => {
     const res = await app.inject({
       method: "GET",
-      url: "/api/auth/me",
+      url: "/api/v1/auth/me",
       headers: { authorization: "Bearer invalid.token.here" },
     });
 
     expect(res.statusCode).toBe(401);
-    expect(res.json<{ error: string }>().error).toBe("INVALID_TOKEN");
+    expect(res.json<{ code: string }>().code).toBe("INVALID_TOKEN");
   });
 
   it("returns 401 with an expired token", async () => {
@@ -233,7 +248,7 @@ describe("GET /api/auth/me", () => {
 
     const res = await app.inject({
       method: "GET",
-      url: "/api/auth/me",
+      url: "/api/v1/auth/me",
       headers: { authorization: `Bearer ${expiredToken}` },
     });
 
@@ -241,7 +256,7 @@ describe("GET /api/auth/me", () => {
   });
 });
 
-describe("POST /api/auth/refresh-token", () => {
+describe("POST /api/v1/auth/refresh", () => {
   it("returns new access token and user with a fresh cookie", async () => {
     const email = uniqueEmail();
     const password = "StrongPass1!";
@@ -253,10 +268,16 @@ describe("POST /api/auth/refresh-token", () => {
     const res = await refreshWithCookie(oldCookie);
 
     expect(res.statusCode).toBe(200);
-    const body = res.json<{ accessToken: string; user: { email: string } }>();
+    const body = res.json<{
+      accessToken: string;
+      refreshToken: string;
+      user: { email: string };
+    }>();
     expect(typeof body.accessToken).toBe("string");
+    expect(typeof body.refreshToken).toBe("string");
     expect(body.accessToken.split(".").length).toBe(3);
     expect(body.user.email).toBe(email);
+    expect(extractRefreshCookie(res).split("=")[1]).toBe(body.refreshToken);
 
     const cookies = res.cookies as Array<{ name: string; value: string; httpOnly?: boolean; sameSite?: string }>;
     const refreshCookie = cookies.find((c) => c.name === "refresh_token");
@@ -288,22 +309,22 @@ describe("POST /api/auth/refresh-token", () => {
   it("returns 401 when no cookie is provided", async () => {
     const res = await app.inject({
       method: "POST",
-      url: "/api/auth/refresh-token",
+      url: "/api/v1/auth/refresh",
     });
 
     expect(res.statusCode).toBe(401);
-    expect(res.json<{ error: string }>().error).toBe("MISSING_REFRESH_TOKEN");
+    expect(res.json<{ code: string }>().code).toBe("MISSING_REFRESH_TOKEN");
   });
 
   it("returns 401 for an invalid refresh token", async () => {
     const res = await app.inject({
       method: "POST",
-      url: "/api/auth/refresh-token",
+      url: "/api/v1/auth/refresh",
       headers: { cookie: "refresh_token=not-a-real-token" },
     });
 
     expect(res.statusCode).toBe(401);
-    expect(res.json<{ error: string }>().error).toBe("INVALID_REFRESH_TOKEN");
+    expect(res.json<{ code: string }>().code).toBe("INVALID_REFRESH_TOKEN");
   });
 
   it("returns 401 for an expired session", async () => {
@@ -323,7 +344,7 @@ describe("POST /api/auth/refresh-token", () => {
     const res = await refreshWithCookie(refreshCookie);
 
     expect(res.statusCode).toBe(401);
-    expect(res.json<{ error: string }>().error).toBe("REFRESH_TOKEN_EXPIRED");
+    expect(res.json<{ code: string }>().code).toBe("REFRESH_TOKEN_EXPIRED");
   });
 
   it("detects reuse and revokes the entire token family", async () => {
@@ -341,7 +362,7 @@ describe("POST /api/auth/refresh-token", () => {
     const reuseRes = await refreshWithCookie(originalCookie);
 
     expect(reuseRes.statusCode).toBe(401);
-    expect(reuseRes.json<{ error: string }>().error).toBe("TOKEN_REUSE_DETECTED");
+    expect(reuseRes.json<{ code: string }>().code).toBe("TOKEN_REUSE_DETECTED");
 
     // The new rotated token should also be invalid
     const resAfterReuse = await refreshWithCookie(rotatedCookie);
@@ -361,9 +382,65 @@ describe("POST /api/auth/refresh-token", () => {
       cookie = extractRefreshCookie(res);
     }
   });
+
+  it("accepts refresh token in the body (native flow) and rotates", async () => {
+    const email = uniqueEmail();
+    const password = "StrongPass1!";
+    await registerUser(email, password);
+
+    const loginRes = await login(email, password);
+    const refreshToken = refreshTokenFromCookie(loginRes);
+
+    const res = await refreshWithBody(refreshToken);
+
+    expect(res.statusCode).toBe(200);
+    expect(res.json<{ accessToken: string }>().accessToken.split(".").length).toBe(3);
+
+    const sessions = await app.prisma.session.findMany();
+    expect(sessions.length).toBe(2);
+    expect(sessions.filter((s) => s.revokedAt !== null).length).toBe(1);
+  });
+
+  it("prefers the cookie over the body when both are present", async () => {
+    const email = uniqueEmail();
+    const password = "StrongPass1!";
+    await registerUser(email, password);
+
+    const loginRes = await login(email, password);
+    const cookie = extractRefreshCookie(loginRes);
+
+    const res = await app.inject({
+      method: "POST",
+      url: "/api/v1/auth/refresh",
+      headers: { cookie },
+      payload: { refreshToken: "invalid-body-token" },
+    });
+
+    expect(res.statusCode).toBe(200);
+  });
+
+  it("returns 401 when both cookie and body are missing", async () => {
+    const res = await app.inject({
+      method: "POST",
+      url: "/api/v1/auth/refresh",
+    });
+
+    expect(res.statusCode).toBe(401);
+    expect(res.json<{ code: string }>().code).toBe("MISSING_REFRESH_TOKEN");
+  });
+
+  it("returns 400 when refresh token in the body is malformed", async () => {
+    const res = await app.inject({
+      method: "POST",
+      url: "/api/v1/auth/refresh",
+      payload: { refreshToken: 123 },
+    });
+
+    expect(res.statusCode).toBe(400);
+  });
 });
 
-describe("POST /api/auth/logout", () => {
+describe("POST /api/v1/auth/logout", () => {
   it("revokes the session and returns 204", async () => {
     const email = uniqueEmail();
     const password = "StrongPass1!";
@@ -383,10 +460,30 @@ describe("POST /api/auth/logout", () => {
   it("returns 204 even without a cookie (idempotent)", async () => {
     const res = await app.inject({
       method: "POST",
-      url: "/api/auth/logout",
+      url: "/api/v1/auth/logout",
     });
 
     expect(res.statusCode).toBe(204);
+  });
+
+  it("revokes the session from the body and returns 204", async () => {
+    const email = uniqueEmail();
+    const password = "StrongPass1!";
+    await registerUser(email, password);
+
+    const loginRes = await login(email, password);
+    const refreshToken = refreshTokenFromCookie(loginRes);
+
+    const res = await app.inject({
+      method: "POST",
+      url: "/api/v1/auth/logout",
+      payload: { refreshToken },
+    });
+
+    expect(res.statusCode).toBe(204);
+
+    const sessions = await app.prisma.session.findMany();
+    expect(sessions.every((s) => s.revokedAt !== null)).toBe(true);
   });
 
   it("cannot refresh after logout", async () => {

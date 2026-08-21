@@ -8,3 +8,4 @@ export {
   TooManyRequestsError,
   isAppError,
 } from "./app-error.js";
+export { ErrorHandler } from "./error-handler.js";
