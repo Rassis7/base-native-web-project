@@ -1,31 +1,38 @@
 # Mobile App — Agent Instructions
 
+This app lives in the monorepo at the repository root. **Read the root
+[`AGENTS.md`](../../AGENTS.md) first** — it is the global entry point with the
+source-of-truth hierarchy, architecture overview, code conventions and the AI directive.
+Then consult the detailed guides in [`.agents/`](../../.agents/).
+
+This file only adds app-specific notes that apply inside `apps/mobile`.
+
 ## Expo v57
 
 Read the exact versioned docs at https://docs.expo.dev/versions/v57.0.0/ before writing any code.
+Verify versions against `package.json` (see `.agents/stack.md`).
 
-## Arquitetura modular
+## Module organization
 
-Organize o código em `src/modules/<dominio>` (unidade primária) e `src/shared` (recursos transversais).
+Code lives in `src/modules/<domain>` (primary unit) and `src/shared` (transversal resources).
 
-Fluxo padrão dentro de cada módulo:
+Canonical flow per module: `Screen → Hooks/Controllers → Services/Use Cases → shared/api → Backend`.
+Dependency direction: `modules → shared`; `shared` never imports `modules`.
 
-```text
-Screen → Hooks/Controllers → Services/Use Cases → shared/api → Backend
-```
+## Rules
 
-Direção de dependência: `modules → shared`. `shared` nunca importa de módulos.
+- Named exports only (never `export default`); export via an `index.ts` barrel per folder.
+- One component per file.
+- Screens live in `modules/<domain>/screens/<NomeScreen>/` and stay thin: no business logic and
+  no direct API access. Screens consume module hooks; hooks consume services; services consume
+  `@/shared/api`.
+- Feature hooks in `modules/<domain>/hooks/`, services in `modules/<domain>/services/`, types in
+  `modules/<domain>/types/`.
+- Screen-only components in `screens/<NomeScreen>/components/`; module-shared components promote
+  to `modules/<domain>/components/`.
+- No empty folders; create `shared` subfolders only when there is real content.
+- HTTP via `@/shared/api` (`apiClient`). Visual components and Screens never call `fetch` directly.
+- Local state: `useState`/`useReducer`. Server state: TanStack Query. Global state: Jotai.
+- Base API URL via `EXPO_PUBLIC_API_URL` (fallback in `src/shared/config/env.ts`).
 
-## Regras
-
-- Use named exports apenas (nunca `export default`). Exporte via `index.ts` por pasta.
-- Um componente por arquivo.
-- Screens ficam em `modules/<dominio>/screens/<NomeScreen>/` e devem ser finas: sem regra de negócio e sem acesso direto à API.
-- Screens consomem hooks do módulo; hooks consomem services; services consomem `@/shared/api`.
-- Hooks de feature em `modules/<dominio>/hooks/`, services em `modules/<dominio>/services/`, tipos em `modules/<dominio>/types/`.
-- Componentes exclusivos de uma tela ficam em `screens/<NomeScreen>/components/`; componentes compartilhados dentro do módulo sobem para `modules/<dominio>/components/`.
-- Não criar pastas vazias. Crie subpastas de `shared` (design-system, components, hooks, services, schemas, state, types, utils) apenas quando houver conteúdo real.
-- Infraestrutura transversal (API client, config) fica em `shared/`. Não duplique primitives.
-- HTTP via `@/shared/api` (`apiClient`). Componentes visuais e Screens não chamam `fetch` diretamente.
-- Estado local: `useState`/`useReducer`. Estado de servidor (épico 05): TanStack Query. Estado global (épico 05): Jotai.
-- Base URL da API via `EXPO_PUBLIC_API_URL` (fallback em `src/shared/config/env.ts`).
+See `.agents/limits.md` for the exhaustive list of forbidden patterns.
