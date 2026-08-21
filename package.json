@@ -1,0 +1,25 @@
+{
+  "name": "base-native-web-project",
+  "version": "1.0.0",
+  "private": true,
+  "workspaces": [
+    "apps/*",
+    "packages/*"
+  ],
+  "scripts": {
+    "dev:mobile": "npm run start --workspace=@base/mobile",
+    "dev:api": "npm run dev --workspace=@base/api",
+    "build:api": "npm run build --workspace=@base/api",
+    "lint:mobile": "npm run lint --workspace=@base/mobile",
+    "lint:api": "npm run lint --workspace=@base/api",
+    "typecheck:mobile": "npm run type-check --workspace=@base/mobile",
+    "typecheck:api": "npm run type-check --workspace=@base/api",
+    "test:mobile": "npm test --workspace=@base/mobile",
+    "test:api": "npm test --workspace=@base/api",
+    "validate:mobile": "npm run validate --workspace=@base/mobile",
+    "validate:api": "npm run validate --workspace=@base/api"
+  },
+  "engines": {
+    "node": ">=22"
+  }
+}

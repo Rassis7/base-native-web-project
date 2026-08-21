@@ -1,6 +1,7 @@
 # Arquitetura da Plataforma Mobile — Contexto para IA
 
-> Deepens the root [AGENTS.md](../AGENTS.md). Everything here traces to the ADRs and checks
+> Deepens the common [`.agents/AGENTS.md`](../AGENTS.md) index and the root
+> [AGENTS.md](../../AGENTS.md). Everything here traces to the ADRs and checks
 > against the code in `apps/mobile/src/`. The original `docs/architecture/` guides were
 > consolidated into this folder and the ADR texts are archived in git history.
 

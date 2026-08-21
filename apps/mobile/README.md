@@ -1,56 +1,70 @@
-# Welcome to your Expo app 👋
+# Mobile App (`@base/mobile`)
 
-This is an [Expo](https://expo.dev) project created with [`create-expo-app`](https://www.npmjs.com/package/create-expo-app).
+App mobile **React Native + Expo SDK 57** deste monorepo. Redeve orientação global do
+[`AGENTS.md`](../../AGENTS.md) na raiz e da documentação em
+[`.agents/mobile/`](../../.agents/mobile/), e segue o Skill
+[`web-to-react-native`](../../.opencode/skills/web-to-react-native/SKILL.md) para conversões
+Web → RN.
 
-## Get started
+## Stack
 
-1. Install dependencies
+- **Expo SDK 57** (React Native 0.86, React 19.2) com **Expo Router** (roteamento por arquivos) e
+  **typed routes** habilitado.
+- **TanStack Query** (estado de servidor), **Jotai** (estado global), **React Hook Form + Zod**
+  (formulários), **NativeWind** (estilos), **Expo SecureStore** (refresh token).
+- **Storybook** (on-device) e **vitest** + `@testing-library/react-native` (testes).
 
-   ```bash
-   npm install
-   ```
+## Estrutura
 
-2. Start the app
-
-   ```bash
-   npx expo start
-   ```
-
-In the output, you'll find options to open the app in a
-
-- [development build](https://docs.expo.dev/develop/development-builds/introduction/)
-- [Android emulator](https://docs.expo.dev/workflow/android-studio-emulator/)
-- [iOS simulator](https://docs.expo.dev/workflow/ios-simulator/)
-- [Expo Go](https://expo.dev/go), a limited sandbox for trying out app development with Expo
-
-You can start developing by editing the files inside the **app** directory. This project uses [file-based routing](https://docs.expo.dev/router/introduction).
-
-## Get a fresh project
-
-When you're ready, run:
-
-```bash
-npm run reset-project
+```
+src/
+├── app/        # Expo Router (rotas)
+└── modules/    # por domínio (auth, home, history, settings)
+    └── <domínio>/
+        ├── screens/    # NomeScreen
+        ├── hooks/      # useNome
+        ├── services/   # NomeService
+        └── schemas/    # nomeSchema (Zod)
+└── shared/     # transversal (api, design-system, observability, session, …)
 ```
 
-This command will move the starter code to the **app-example** directory and create a blank **app** directory where you can start developing.
+Regras: `modules → shared` (shared nunca importa modules); sem pastas técnicas globais
+(`src/screens`, `src/components` não existem); Screens finas (sem negócio, sem `fetch`
+direto — só via `@/shared/api`).
 
-### Other setup steps
+## Começando
 
-- To set up ESLint for linting, run `npx expo lint`, or follow our guide on ["Using ESLint and Prettier"](https://docs.expo.dev/guides/using-eslint/)
-- If you'd like to set up unit testing, follow our guide on ["Unit Testing with Jest"](https://docs.expo.dev/develop/unit-testing/)
-- Learn more about the TypeScript setup in this template in our guide on ["Using TypeScript"](https://docs.expo.dev/guides/typescript/)
+```bash
+npm install              # na raiz do monorepo (não rode dentro de apps/mobile)
+npm run dev:mobile       # na raiz, ou `npx expo start` aqui
+```
 
-## Learn more
+- App local espera a API em `http://localhost:3000` (`EXPO_PUBLIC_API_URL`, ver
+  [`app.config.ts`](app.config.ts) e [`.env.example`](.env.example) — default em `development`).
+- Web: `npm run web`; iOS/Android: `npx expo run:ios|android` (dev build, não Expo Go, para a
+  stack atual).
 
-To learn more about developing your project with Expo, look at the following resources:
+Validação: `npm run validate` (lint → typecheck → testes).
 
-- [Expo documentation](https://docs.expo.dev/): Learn fundamentals, or go into advanced topics with our [guides](https://docs.expo.dev/guides).
-- [Learn Expo tutorial](https://docs.expo.dev/tutorial/introduction/): Follow a step-by-step tutorial where you'll create a project that runs on Android, iOS, and the web.
+## Ambientes e build (EAS)
 
-## Join the community
+Perfis em `eas.json`: **development** (local), **preview** (canal `preview`,
+distribuição interna) e **production** (canal `production`, loja).
+`runtimeVersion: fingerprint` — mudança nativa exige novo build; JS/assets vão por OTA no canal
+correto. Nunca enviar mudança nativa via OTA.
 
-Join our community of developers creating universal apps.
+## Ponto de observação: nomear identidades ao reutilizar
 
-- [Expo on GitHub](https://github.com/expo/expo): View our open source platform and contribute.
-- [Discord community](https://chat.expo.dev): Chat with Expo users and ask questions.
+Este app herdou identidades genéricas de um boilerplate. Ao criar um produto novo, revise:
+
+- `app.config.ts`: `name`/`slug` (`mobile`), `scheme` (`mobile`), e
+  `APP_BUNDLE_IDENTIFIER_BASE` (`com.baseweb.mobile`) → bundle único do seu produto
+  (`...base.dev`/`.preview`/`.base` por ambiente).
+- `eas.json`: URLs `PREVIEW_API_URL`/`PRODUCTION_API_URL` (placeholders) e projeto EAS
+  (`PLACEHOLDER_EAS_PROJECT_ID` em `app.config.ts`).
+- Sentry/PostHog: `EXPO_PUBLIC_SENTRY_DSN` (opcional), `PLACEHOLDER_ORG`/`PLACEHOLDER_PROJECT`
+  (plugin), `EXPO_PUBLIC_POSTHOG_KEY` (reservado).
+- Verificar resíduos: `grep -rin "base\|mobile" …` — o app nasceu de um projeto de origem e
+  nomes legados podem vazar.
+
+Sempre rode `npm run validate` antes de concluir mudanças em `apps/mobile`.

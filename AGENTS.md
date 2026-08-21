@@ -8,8 +8,9 @@ Read it before writing or changing code. Detail lives in `.agents/`; the rule *h
 
 A reusable mobile platform (not an isolated app) built on React Native + Expo SDK 57,
 developed heavily with AI assistance, with clear separation of responsibilities and a
-familiarity path for React Web developers. Only `apps/mobile` exists today, but the layout
-anticipates `apps/web` and shared `packages/` (see Monorepo).
+familiarity path for React Web developers. The monorepo has `apps/mobile` (React Native),
+`apps/api` (Fastify backend, ADR-0014) and `packages/contracts` (seed of shared contracts).
+The layout anticipates `apps/web` (see Monorepo).
 
 ## Source-of-truth hierarchy
 
@@ -17,13 +18,19 @@ Conflicts are resolved top-down. Never invent requirements; trace to these sourc
 
 1. **ADRs** — architecture decisions. In any conflict, **the ADR wins**.
    Indexed with real status in [`.agents/decisions.md`](.agents/decisions.md).
-2. **Architecture guides** — consolidated operational rules:
-   [`.agents/architecture.md`](.agents/architecture.md) (how code is organized),
-   [`.agents/code-standards.md`](.agents/code-standards.md) (how to write it),
-   [`.agents/stack.md`](.agents/stack.md) (stack and scripts),
-   [`.agents/secrets.md`](.agents/secrets.md) (secret handling),
-   [`.agents/flows.md`](.agents/flows.md) (key flows),
-   [`.agents/limits.md`](.agents/limits.md) (forbidden patterns).
+2. **Architecture guides** — consolidated operational rules, grouped by scope:
+   - **Comum**: [`.agents/monorepo.md`](.agents/monorepo.md) (workspaces, CI),
+     [`.agents/secrets.md`](.agents/secrets.md) (secret handling across apps).
+   - **Mobile** (`apps/mobile`): [`.agents/mobile/architecture.md`](.agents/mobile/architecture.md)
+     (how code is organized), [`.agents/mobile/code-standards.md`](.agents/mobile/code-standards.md)
+     (how to write it), [`.agents/mobile/stack.md`](.agents/mobile/stack.md) (stack and scripts),
+     [`.agents/mobile/secrets.md`](.agents/mobile/secrets.md) (client secrets),
+     [`.agents/mobile/flows.md`](.agents/mobile/flows.md) (key flows),
+     [`.agents/mobile/limits.md`](.agents/mobile/limits.md) (forbidden patterns).
+   - **API** (`apps/api`): [`.agents/api/AGENTS.md`](.agents/api/AGENTS.md) (entry),
+     [`.agents/api/architecture.md`](.agents/api/architecture.md),
+     [`.agents/api/stack.md`](.agents/api/stack.md),
+     [`.agents/api/flows.md`](.agents/api/flows.md).
 3. **OpenCode Skill** `.opencode/skills/web-to-react-native/SKILL.md` — guides and validates
    Web-to-RN conversions. It **orients and validates, never replaces human decisions** and never
    overrides an ADR.
@@ -164,10 +171,12 @@ change via OTA; never publish to the wrong channel.
 
 ## Getting started (quick reference)
 
-- Choose the right environment: see [`.agents/architecture.md`](.agents/architecture.md).
-- Stack, dependencies and scripts: [`.agents/stack.md`](.agents/stack.md).
-- Write code per [`.agents/code-standards.md`](.agents/code-standards.md).
-- Key flows (login, hydration, 401+refresh, build/OTA, logout): [`.agents/flows.md`](.agents/flows.md).
-- Forbidden patterns: [`.agents/limits.md`](.agents/limits.md).
-- Keep code and docs in sync: [`.agents/maintenance.md`](.agents/maintenance.md).
-- App-specific instructions: `apps/mobile/AGENTS.md` (points back here).
+- Monorepo workspaces, scripts and CI: [`.agents/monorepo.md`](.agents/monorepo.md).
+- Choose the right environment: see [`.agents/mobile/architecture.md`](.agents/mobile/architecture.md).
+- Mobile stack, dependencies and scripts: [`.agents/mobile/stack.md`](.agents/mobile/stack.md).
+- Write mobile code per [`.agents/mobile/code-standards.md`](.agents/mobile/code-standards.md).
+- Key mobile flows (login, hydration, 401+refresh, build/OTA, logout): [`.agents/mobile/flows.md`](.agents/mobile/flows.md).
+- Forbidden patterns (mobile): [`.agents/mobile/limits.md`](.agents/mobile/limits.md).
+- API stack and flows: [`.agents/api/AGENTS.md`](.agents/api/AGENTS.md).
+- Keep code and docs in sync: [`.agents/mobile/maintenance.md`](.agents/mobile/maintenance.md).
+- App-specific instructions: `apps/mobile/AGENTS.md` and `apps/api/AGENTS.md` (point back here).

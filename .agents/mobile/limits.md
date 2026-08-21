@@ -66,4 +66,4 @@
 ## Fluxo de trabalho
 
 - Manter `cd apps/mobile && npm run validate` verde (lint → typecheck → testes) antes de concluir.
-- Novo comportamento nativo/config → proponha nova ADR (ver [`decisions.md`](./decisions.md)).
+- Novo comportamento nativo/config → proponha nova ADR (ver [`decisions.md`](../decisions.md)).

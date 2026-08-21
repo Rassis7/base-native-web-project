@@ -3,14 +3,14 @@
 This app lives in the monorepo at the repository root. **Read the root
 [`AGENTS.md`](../../AGENTS.md) first** — it is the global entry point with the
 source-of-truth hierarchy, architecture overview, code conventions and the AI directive.
-Then consult the detailed guides in [`.agents/`](../../.agents/).
+Then consult the detailed guides in [`../../.agents/mobile/`](../../.agents/mobile/).
 
 This file only adds app-specific notes that apply inside `apps/mobile`.
 
 ## Expo v57
 
 Read the exact versioned docs at https://docs.expo.dev/versions/v57.0.0/ before writing any code.
-Verify versions against `package.json` (see `.agents/stack.md`).
+Verify versions against `package.json` (see `.agents/mobile/stack.md`).
 
 ## Module organization
 
@@ -35,4 +35,4 @@ Dependency direction: `modules → shared`; `shared` never imports `modules`.
 - Local state: `useState`/`useReducer`. Server state: TanStack Query. Global state: Jotai.
 - Base API URL via `EXPO_PUBLIC_API_URL` (fallback in `src/shared/config/env.ts`).
 
-See `.agents/limits.md` for the exhaustive list of forbidden patterns.
+See `.agents/mobile/limits.md` for the exhaustive list of forbidden patterns.
