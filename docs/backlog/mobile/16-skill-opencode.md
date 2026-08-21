@@ -4,46 +4,48 @@
 
 # Épico 16 — Skill do OpenCode
 
+> **Status:** Concluído (2026-08-20). Skill criada em `.opencode/skills/web-to-react-native/`.
+
 ## MOB-116 — Criar Skill Web → React Native/Expo
 
-- [ ] Criar estrutura da Skill.
-- [ ] Referenciar ADRs.
-- [ ] Definir objetivo e escopo.
+- [x] Criar estrutura da Skill.
+- [x] Referenciar ADRs.
+- [x] Definir objetivo e escopo.
 
 ## MOB-117 — Ensinar Skill a interpretar intenção de componentes Web
 
-- [ ] Identificar função visual.
-- [ ] Identificar interação.
-- [ ] Traduzir intenção, não apenas sintaxe.
+- [x] Identificar função visual.
+- [x] Identificar interação.
+- [x] Traduzir intenção, não apenas sintaxe.
 
 ## MOB-118 — Implementar regras HTML → React Native na Skill
 
-- [ ] Mapear primitives.
-- [ ] Impedir tags HTML no código mobile.
+- [x] Mapear primitives.
+- [x] Impedir tags HTML no código mobile.
 
 ## MOB-119 — Implementar regras de eventos Web → Native na Skill
 
-- [ ] `onClick` → `onPress`.
-- [ ] Adaptar outros eventos relevantes.
+- [x] `onClick` → `onPress`.
+- [x] Adaptar outros eventos relevantes.
 
 ## MOB-120 — Implementar regras React Router → Expo Router
 
-- [ ] Navegação.
-- [ ] Params.
-- [ ] Links.
-- [ ] Redirects.
+- [x] Navegação.
+- [x] Params.
+- [x] Links.
+- [x] Redirects.
 
 ## MOB-121 — Implementar regras Tailwind → NativeWind
 
-- [ ] Traduzir classes compatíveis.
-- [ ] Detectar comportamentos não equivalentes.
-- [ ] Preferir Design System quando aplicável.
+- [x] Traduzir classes compatíveis.
+- [x] Detectar comportamentos não equivalentes.
+- [x] Preferir Design System quando aplicável.
 
 ## MOB-122 — Fazer Skill priorizar Design System
 
-- [ ] Procurar componente existente.
-- [ ] Evitar recriação de primitive.
-- [ ] Sugerir novo componente somente com reutilização clara.
+- [x] Procurar componente existente.
+- [x] Evitar recriação de primitive.
+- [x] Sugerir novo componente somente com reutilização clara.
 
 ## MOB-123 — Fazer Skill preservar variants
 
@@ -53,68 +55,68 @@ Exemplo:
 <Button variant="primary" />
 ```
 
-- [ ] Preservar contratos semânticos quando possível.
+- [x] Preservar contratos semânticos quando possível.
 
 ## MOB-124 — Fazer Skill detectar incompatibilidades Web/Mobile
 
-- [ ] APIs do browser.
-- [ ] CSS sem equivalente.
-- [ ] interação.
-- [ ] navegação.
-- [ ] layout.
+- [x] APIs do browser.
+- [x] CSS sem equivalente.
+- [x] interação.
+- [x] navegação.
+- [x] layout.
 
 ## MOB-125 — Fazer Skill analisar Safe Area
 
-- [ ] Identificar telas afetadas.
-- [ ] Aplicar padrão definido.
+- [x] Identificar telas afetadas.
+- [x] Aplicar padrão definido.
 
 ## MOB-126 — Fazer Skill analisar Keyboard Handling
 
-- [ ] Formulários.
-- [ ] Chat.
-- [ ] Inputs persistentes.
+- [x] Formulários.
+- [x] Chat.
+- [x] Inputs persistentes.
 
 ## MOB-127 — Fazer Skill analisar Gestures
 
-- [ ] Detectar interações dependentes de mouse/hover.
-- [ ] Traduzir para padrões mobile.
+- [x] Detectar interações dependentes de mouse/hover.
+- [x] Traduzir para padrões mobile.
 
 ## MOB-128 — Fazer Skill analisar performance de listas
 
-- [ ] Detectar listas grandes.
-- [ ] Evitar `.map` ingênuo quando inadequado.
-- [ ] Sugerir lista virtualizada.
+- [x] Detectar listas grandes.
+- [x] Evitar `.map` ingênuo quando inadequado.
+- [x] Sugerir lista virtualizada.
 
 ## MOB-129 — Implementar guardrail contra regra de negócio em Screen
 
-- [ ] Detectar lógica inadequada.
-- [ ] Mover para hook/service/use case do módulo.
+- [x] Detectar lógica inadequada.
+- [x] Mover para hook/service/use case do módulo.
 
 ## MOB-130 — Implementar guardrail contra API em componente visual
 
-- [ ] Detectar fetch/client direto.
-- [ ] Direcionar acesso para service/hook.
+- [x] Detectar fetch/client direto.
+- [x] Direcionar acesso para service/hook.
 
 ## MOB-131 — Implementar guardrail contra duplicação de primitives
 
-- [ ] Consultar Design System.
-- [ ] Evitar componentes equivalentes.
+- [x] Consultar Design System.
+- [x] Evitar componentes equivalentes.
 
 ## MOB-132 — Implementar guardrail contra criação excessiva de componentes genéricos
 
-- [ ] Exigir reutilização clara.
-- [ ] Preferir componente local da Screen quando uso for exclusivo.
+- [x] Exigir reutilização clara.
+- [x] Preferir componente local da Screen quando uso for exclusivo.
 
 ## MOB-133 — Implementar guardrail contra repetição excessiva de NativeWind
 
-- [ ] Identificar padrões repetidos.
-- [ ] Sugerir abstração quando houver benefício real.
+- [x] Identificar padrões repetidos.
+- [x] Sugerir abstração quando houver benefício real.
 
 ## MOB-134 — Fazer Skill consultar ADRs como fonte arquitetural
 
-- [ ] ADR-0001.
-- [ ] ADRs futuras.
-- [ ] Priorizar decisões aceitas.
+- [x] ADR-0001.
+- [x] ADRs futuras.
+- [x] Priorizar decisões aceitas.
 
 ## MOB-135 — Ensinar Skill a respeitar arquitetura modular
 
@@ -125,40 +127,40 @@ src/modules/<domain>
 src/shared
 ```
 
-- [ ] Criar novas features no módulo correto.
-- [ ] Criar Screen dentro do módulo.
-- [ ] Manter componente exclusivo próximo à Screen.
-- [ ] Manter componente compartilhado pelo domínio em `module/components`.
-- [ ] Manter hooks/services/schemas/state específicos no módulo.
-- [ ] Utilizar `shared` apenas quando houver responsabilidade transversal.
-- [ ] Evitar dependências internas entre módulos.
-- [ ] Respeitar direção `modules → shared`.
+- [x] Criar novas features no módulo correto.
+- [x] Criar Screen dentro do módulo.
+- [x] Manter componente exclusivo próximo à Screen.
+- [x] Manter componente compartilhado pelo domínio em `module/components`.
+- [x] Manter hooks/services/schemas/state específicos no módulo.
+- [x] Utilizar `shared` apenas quando houver responsabilidade transversal.
+- [x] Evitar dependências internas entre módulos.
+- [x] Respeitar direção `modules → shared`.
 
 ## MOB-136 — Criar exemplos Few-Shot Web → Mobile
 
 Incluir:
 
-- [ ] formulário;
-- [ ] card;
-- [ ] lista;
-- [ ] navegação;
-- [ ] modal;
-- [ ] tela de detalhes;
-- [ ] chat;
-- [ ] exemplo com múltiplas Screens no mesmo módulo.
+- [x] formulário;
+- [x] card;
+- [x] lista;
+- [x] navegação;
+- [x] modal;
+- [x] tela de detalhes;
+- [x] chat;
+- [x] exemplo com múltiplas Screens no mesmo módulo.
 
 ## MOB-137 — Criar testes/evals da Skill
 
 Validar que a Skill não:
 
-- [ ] cria APIs diretamente em Screens;
-- [ ] ignora Design System;
-- [ ] utiliza primitives web;
-- [ ] gera navegação web;
-- [ ] utiliza armazenamento inseguro;
-- [ ] cria arquitetura paralela;
-- [ ] move código específico prematuramente para `shared`;
-- [ ] cria diretórios técnicos globais substituindo os módulos.
+- [x] cria APIs diretamente em Screens;
+- [x] ignora Design System;
+- [x] utiliza primitives web;
+- [x] gera navegação web;
+- [x] utiliza armazenamento inseguro;
+- [x] cria arquitetura paralela;
+- [x] move código específico prematuramente para `shared`;
+- [x] cria diretórios técnicos globais substituindo os módulos.
 
 > Consolidar convenções na **ADR-0008 — Convenções para agentes e Skill do OpenCode**.
 

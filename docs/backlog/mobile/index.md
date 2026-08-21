@@ -11,8 +11,8 @@
 - [x] 09-observabilidade
 - [x] 11-navegacao-experiencia-nativa
 - [x] 12-listas-performance
-- [ ] 16-skill-opencode
+- [x] 16-skill-opencode
 - [x] 17-seguranca-secrets
 - [x] 18-qualidade-developer-experience
-- [ ] 19-documentacao-plataforma
-- [ ] 20-adrs-complementares
+- [x] 19-documentacao-plataforma
+- [x] 20-adrs-complementares

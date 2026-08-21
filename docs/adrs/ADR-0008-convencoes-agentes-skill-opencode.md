@@ -38,3 +38,17 @@ A abordagem aumenta consistência e produtividade, mas requer exemplos, testes/e
 - definir guardrails verificáveis;
 - criar conjunto inicial de exemplos Web → Mobile;
 - estabelecer testes de regressão e critérios de qualidade.
+
+## Implementação (Épico 16)
+
+- **Localização:** Skill local do repositório em
+  `apps/../../.opencode/skills/web-to-react-native/SKILL.md`
+  (nome `web-to-react-native`), versionada junto do projeto e das ADRs.
+- **Conteúdo:** regras de conversão orientadas por intenção (HTML → primitives,
+  eventos, React Router → Expo Router, Tailwind → NativeWind + Design System),
+  detecção de incompatibilidades (safe area, teclado, gestures, listas) e guardrails
+  arquiteturais (regra de negócio fora de Screens, API fora de componentes visuais,
+  sem duplicação de primitives, sem diretórios técnicos globais).
+- **Exemplos few-shot:** `examples/form|card|list|navigation|modal|details|chat|multi-screen`.
+- **Evals:** `evals/README.md` com critérios de regressão (PASS/FAIL).
+- **Fonte de verdade:** ADR-0001, ADR-0008, ADR-0009, ADR-0010, ADR-0011.

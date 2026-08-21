@@ -6,56 +6,56 @@
 
 ## MOB-156 — Criar ADR-0002 — Estrutura definitiva do monorepo
 
-- [ ] Definir workspace.
-- [ ] Definir packages.
-- [ ] Preservar arquitetura modular dentro do app mobile.
+- [x] Definir workspace.
+- [x] Definir packages.
+- [x] Preservar arquitetura modular dentro do app mobile.
 
 ## MOB-157 — Criar ADR-0003 — Estratégia de autenticação e sessão
 
-- [ ] Detalhar tokens.
-- [ ] Refresh.
-- [ ] Rotação.
-- [ ] Revogação.
-- [ ] Bootstrap.
+- [x] Detalhar tokens.
+- [x] Refresh.
+- [x] Rotação.
+- [x] Revogação.
+- [x] Bootstrap.
 
 ## MOB-158 — Criar ADR-0004 — Design System Mobile
 
-- [ ] Componentes.
-- [ ] Tokens.
-- [ ] Variants.
-- [ ] Composição.
-- [ ] Acessibilidade.
+- [x] Componentes.
+- [x] Tokens.
+- [x] Variants.
+- [x] Composição.
+- [x] Acessibilidade.
 
 ## MOB-159 — Criar ADR-0005 — Estratégia de ambientes e EAS
 
-- [ ] Development.
-- [ ] Preview.
-- [ ] Production.
-- [ ] EAS.
-- [ ] OTA.
+- [x] Development.
+- [x] Preview.
+- [x] Production.
+- [x] EAS.
+- [x] OTA.
 
 ## MOB-160 — Criar ADR-0006 — Arquitetura do chat e streaming
 
-- [ ] Modelo de mensagens.
-- [ ] Streaming.
-- [ ] Retry.
-- [ ] Persistência.
-- [ ] Performance.
+- [x] Modelo de mensagens.
+- [x] Streaming.
+- [x] Retry.
+- [x] Persistência.
+- [x] Performance.
 
 ## MOB-161 — Criar ADR-0007 — Observabilidade e analytics
 
-- [ ] Sentry.
-- [ ] PostHog.
-- [ ] Eventos.
-- [ ] Privacidade.
-- [ ] Feature flags.
+- [x] Sentry.
+- [x] PostHog.
+- [x] Eventos.
+- [x] Privacidade.
+- [x] Feature flags.
 
 ## MOB-162 — Criar ADR-0008 — Convenções para agentes e Skill do OpenCode
 
-- [ ] Arquitetura modular.
-- [ ] Design System.
-- [ ] Conversão Web → Mobile.
-- [ ] Guardrails.
-- [ ] Evals.
+- [x] Arquitetura modular.
+- [x] Design System.
+- [x] Conversão Web → Mobile.
+- [x] Guardrails.
+- [x] Evals.
 
 ---
