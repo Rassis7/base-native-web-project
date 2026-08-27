@@ -21,7 +21,8 @@ Conflicts are resolved top-down. Never invent requirements; trace to these sourc
    Indexed with real status in [`.agents/decisions.md`](.agents/decisions.md).
 2. **Architecture guides** — consolidated operational rules, grouped by scope:
    - **Comum**: [`.agents/monorepo.md`](.agents/monorepo.md) (workspaces, CI),
-     [`.agents/secrets.md`](.agents/secrets.md) (secret handling across apps).
+     [`.agents/secrets.md`](.agents/secrets.md) (secret handling across apps),
+     [`.agents/code-standards.md`](.agents/code-standards.md) (global Clean Code rules).
    - **Mobile** (`apps/mobile`): [`.agents/mobile/architecture.md`](.agents/mobile/architecture.md)
      (how code is organized), [`.agents/mobile/code-standards.md`](.agents/mobile/code-standards.md)
      (how to write it), [`.agents/mobile/stack.md`](.agents/mobile/stack.md) (stack and scripts),

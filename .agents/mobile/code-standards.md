@@ -106,3 +106,43 @@ Translate Web intent to native patterns (ADR-0001), not just swapped tags:
 | CSS overflow scroll | ScrollView / FlatList / FlashList |
 
 See `.opencode/skills/web-to-react-native/SKILL.md` for the full guardrails.
+
+## Clean Code: React / React Native
+
+> Framework-specific Clean Code rules. The general, language-agnostic rules live in
+> [`../../code-standards.md`](../../code-standards.md) and apply here too.
+
+### Component extraction
+
+- Extract a component when: **(a)** the markup is repetitive, or **(b)** JS logic before the
+  `return` belongs to a specific sub-part of the UI.
+- **Do not extract just for size.** Clean code has nothing to do with file/component size — a
+  long, cohesive component is better than a short, scattered one.
+
+### Pure components
+
+- **Decouple from context**: pass behavior through callbacks via `props` instead of hardcoding
+  it inside the component. The component stays reusable and testable.
+- Create components in a limited context, but design them so they can move to a broader one
+  (e.g. `shared/design-system`) without rewiring — this aligns with ADR-0001
+  (`suggest new DS components only with clear reuse`).
+
+### Functions and events naming
+
+| Kind | Convention | Example |
+|---|---|---|
+| Internal function triggered by a user action (click, submit, API call) | `handle*` | `handleSubmit`, `handleDismiss` |
+| Callback prop passed to a child component | `on*` (follows the HTML event pattern) | `onPress`, `onChangeText` |
+
+- `handle*` belongs to the component owning the action; `on*` is the contract a parent hands
+  down. Do not mix the two.
+
+### Composition vs customization
+
+- Prefer the **composition pattern** (compound components) over prop-based customization. Break
+  the UI into named sub-parts — `Root`, `FormField`, `Label`, `Icon`, `ErrorMessage` — each
+  composable and optional.
+- Prop-based customization becomes unmaintainable once a component grows many props:
+  every new flag snowballs into conditionals inside a single component. Compose instead.
+- This is exactly how `shared/design-system` semantic components are built: consume semantic
+  props, never NativeWind internals.

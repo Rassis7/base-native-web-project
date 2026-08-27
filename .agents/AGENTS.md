@@ -14,6 +14,7 @@ nothing is invented.
 |---|---|
 | [`monorepo.md`](./monorepo.md) | Workspaces, scripts root, lockfile, CI multi-job, `packages/contracts` |
 | [`secrets.md`](./secrets.md) | Princípios globais de segredos + ponteiros para cada app |
+| [`code-standards.md`](./code-standards.md) | Clean Code global (naming, booleans, conditionals, params, magic numbers) — vale para todos os apps |
 | [`decisions.md`](./decisions.md) | Index of all ADRs (0001–0014) with real statuses, summaries and the new-ADR convention |
 | [`adrs/`](./adrs/) | ADR files (new ones live here; older texts archived in git history) |
 
