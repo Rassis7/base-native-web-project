@@ -24,4 +24,11 @@ npm-debug.log*
 
 # OS
 .DS_Store
+
+# Agents
 .superpowers
+
+# Mobile
+*ios
+*android
+*.expo
