@@ -50,12 +50,13 @@ src/
 | Token                           | Storage                                                                   | TTL    | Purpose            |
 | ------------------------------- | ------------------------------------------------------------------------- | ------ | ------------------ |
 | **Access Token** (JWT)          | `Authorization: Bearer` header (memory)                                   | 15 min | Stateless API auth |
-| **Refresh Token** (opaque UUID) | `refresh_token` httpOnly cookie (web) OR `{ refreshToken }` body (native) | 7 days | Session rotation   |
+| **Refresh Token** (opaque UUID) | `refresh_token` httpOnly cookie (web) OR `{ refreshToken }` body (native) | 7 days | SHA-256 hash stored; session rotation |
 
 ### Token Rotation
 
 - Each refresh rotates both tokens in the same family
 - Old refresh token is immediately revoked
+- Only the SHA-256 hash of refresh tokens is stored in PostgreSQL. The migration clears existing sessions because their plaintext tokens cannot be securely backfilled without the client presenting them.
 - If a revoked token is reused: entire family is revoked (reuse detection)
 - Logout clears the cookie and revokes the session
 - Hybrid transport: `POST /api/v1/auth/refresh` accepts **either** the `refresh_token` cookie **or** the `{ refreshToken }` body (cookie takes precedence)
@@ -143,7 +144,7 @@ Swagger docs at http://localhost:3000/docs
 - Passwords hashed with **Argon2**
 - Access tokens in `Authorization: Bearer` header (never in cookies/body)
 - Refresh tokens in `httpOnly`, `Secure`, `SameSite=Lax` cookies (web) or sent in the request body (native, from SecureStore)
-- Rate limiting on all routes (Redis-backed in production)
+- Rate limiting per IP and login identifier (Redis-backed in production)
 - No user enumeration: login returns generic `INVALID_CREDENTIALS` for all failures
 - CORS with explicit origin allowlist (`credentials: true`)
 - Helmet security headers
@@ -153,7 +154,7 @@ Swagger docs at http://localhost:3000/docs
 
 | Variable               | Required | Default                 | Description                              |
 | ---------------------- | -------- | ----------------------- | ---------------------------------------- |
-| `NODE_ENV`             | No       | `development`           | `development` / `production` / `test`    |
+| `NODE_ENV`             | Yes      | —                       | `development` / `production` / `test`    |
 | `PORT`                 | No       | `3000`                  | HTTP server port                         |
 | `HOST`                 | No       | `0.0.0.0`               | Bind address                             |
 | `DATABASE_URL`         | Yes      | —                       | PostgreSQL connection string             |
@@ -162,6 +163,8 @@ Swagger docs at http://localhost:3000/docs
 | `JWT_REFRESH_SECRET`   | Yes      | —                       | Refresh token signing key (min 32 chars) |
 | `JWT_ACCESS_TTL`       | No       | `15m`                   | Access token TTL                         |
 | `JWT_REFRESH_TTL_DAYS` | No       | `7`                     | Refresh token TTL in days                |
+| `AUTH_LOGIN_IDENTIFIER_MAX` | No | `5` | Attempts per normalized login identifier |
+| `AUTH_LOGIN_IDENTIFIER_WINDOW_MS` | No | `900000` | Identifier rate-limit window in milliseconds |
 | `CORS_ORIGIN`          | No       | `http://localhost:5173` | Allowed CORS origin                      |
 | `LOG_LEVEL`            | No       | `info`                  | Pino log level                           |
 
@@ -171,7 +174,7 @@ Swagger docs at http://localhost:3000/docs
 - **Framework**: Fastify 5
 - **Language**: TypeScript 5 (strict mode)
 - **Validation**: Zod 4
-- **ORM**: Prisma 6 + PostgreSQL 16
+- **ORM**: Prisma 7 + PostgreSQL 16 (`@prisma/adapter-pg`)
 - **Cache**: Redis 7 (ioredis)
 - **Password**: Argon2
 - **Testing**: Vitest + @fastify/inject

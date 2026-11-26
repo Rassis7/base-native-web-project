@@ -1,4 +1,9 @@
-import type { PrismaClient } from "@prisma/client";
+import { createHash } from "node:crypto";
+import type { PrismaClient } from "../../generated/prisma/client.js";
+
+function hashRefreshToken(refreshToken: string): string {
+  return createHash("sha256").update(refreshToken).digest("hex");
+}
 
 const sessionWithUser = {
   user: {
@@ -14,7 +19,7 @@ const sessionWithUser = {
 } as const;
 
 export function createSession(
-  prisma: PrismaClient,
+  prisma: Pick<PrismaClient, "session">,
   data: {
     userId: string;
     refreshToken: string;
@@ -22,15 +27,18 @@ export function createSession(
     expiresAt: Date;
   },
 ) {
-  return prisma.session.create({ data });
+  const { refreshToken, ...session } = data;
+  return prisma.session.create({
+    data: { ...session, refreshTokenHash: hashRefreshToken(refreshToken) },
+  });
 }
 
 export function findSessionByRefreshToken(
-  prisma: PrismaClient,
+  prisma: Pick<PrismaClient, "session">,
   refreshToken: string,
 ) {
   return prisma.session.findFirst({
-    where: { refreshToken },
+    where: { refreshTokenHash: hashRefreshToken(refreshToken) },
     include: sessionWithUser,
   });
 }
@@ -42,7 +50,14 @@ export function revokeSession(prisma: PrismaClient, id: string) {
   });
 }
 
-export function revokeFamily(prisma: PrismaClient, refreshFamily: string) {
+export function revokeSessionIfActive(prisma: Pick<PrismaClient, "session">, id: string) {
+  return prisma.session.updateMany({
+    where: { id, revokedAt: null },
+    data: { revokedAt: new Date() },
+  });
+}
+
+export function revokeFamily(prisma: Pick<PrismaClient, "session">, refreshFamily: string) {
   return prisma.session.updateMany({
     where: { refreshFamily },
     data: { revokedAt: new Date() },

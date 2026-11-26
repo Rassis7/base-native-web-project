@@ -6,7 +6,7 @@ Read it before writing or changing code. Detail lives in `.agents/`; the rule *h
 
 ## What this project is
 
-A reusable mobile platform (not an isolated app) built on React Native + Expo SDK 57,
+A reusable mobile platform (not an isolated app) built on React Native + Expo SDK 58,
 developed heavily with AI assistance, with clear separation of responsibilities and a
 familiarity path for React Web developers. The monorepo has `apps/mobile` (React Native),
 `apps/api` (Fastify backend) and `packages/contracts` (single source of truth for the
@@ -92,8 +92,8 @@ then Backend.
 - **Access token**: short-lived, **memory only** (Jotai `sessionAtom`), never persisted.
 - **Refresh token** — transport híbrido (`POST /api/v1/auth/refresh` aceita cookie **ou** body
   `{ refreshToken }`): native armazena em Expo SecureStore (`@/shared/session/secureStore`, key
-  `auth.refreshToken`) e envia no body; web vive em **cookie httpOnly** setado pela API e envia sem
-  body (`credentials: 'include'`). Nunca AsyncStorage, localStorage ou env vars.
+  `auth.refreshToken`) e envia no body; web usa **cookie httpOnly** setado pela API, recebe sem token
+  no JSON e envia sem body (`credentials: 'include'`). Nunca AsyncStorage, localStorage ou env vars.
 - On **401**, the apiClient refreshes via sessionManager (single-flight, single `refreshPromise`)
   and **replays the original request once**; a definitive failure clears the session.
 - Auth guards live in route-group layouts, **never in Screens**. Logout uses `navigation.replace`.

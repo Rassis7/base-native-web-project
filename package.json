@@ -20,6 +20,10 @@
     "validate:mobile": "npm run build:contracts && npm run validate --workspace=@base/mobile",
     "validate:api": "npm run build:contracts && npm run validate --workspace=@base/api"
   },
+  "overrides": {
+    "@expo/fingerprint": { "minimatch": "11.0.9" },
+    "@prisma/config": { "effect": "3.22.5" }
+  },
   "engines": {
     "node": ">=22"
   }

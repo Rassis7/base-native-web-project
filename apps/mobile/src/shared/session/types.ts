@@ -1,3 +1,1 @@
-import type { LoginResponse } from "@base/contracts";
-
-export type AuthTokens = Pick<LoginResponse, "accessToken" | "refreshToken">;
+export type AuthTokens = { accessToken: string; refreshToken: string };

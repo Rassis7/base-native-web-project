@@ -68,14 +68,14 @@ compartilhados). `src/shared` não importa de módulos.
 
 ## Infraestrutura
 
-- **Prisma 6 + PostgreSQL 16** (`app.prisma`, `app.dbStatus`). Plugin conecta em try/catch e
-  segue em **modo degradado** se indisponível.
+- **Prisma 7 + PostgreSQL 16** (`app.prisma`, `app.dbStatus`) via `@prisma/adapter-pg` and
+  `prisma.config.ts`. Plugin conecta em try/catch e segue em **modo degradado** se indisponível.
 - **Redis 7 (ioredis)** (`app.redis`, `app.cacheStatus`). `lazyConnect`, degradado em falha;
   usado pelo rate-limit em produção (teste usa store em memória).
 - **JWT** (`@fastify/jwt`) com `JWT_ACCESS_SECRET`; access token no header `Authorization` (15m).
 - **Refresh token** — transporte híbrido: cookie httpOnly (`refresh_token`) **ou** body
-  `{ refreshToken }`; rotação a cada refresh, detecção de reuse (revoga a família). Ver
-  `flows.md`.
+  `{ refreshToken }`; o PostgreSQL armazena somente o hash SHA-256. Rotação a cada refresh,
+  detecção de reuse (revoga a família). Ver `flows.md`.
 - **Erros** — `src/shared/errors/error-handler.ts` expõe a classe `ErrorHandler` (mapeamento
   central AppError/validação/429/401/500 → `{ code, message }`), ligada pelo plugin
   `error-handler.ts` via `setErrorHandler`/`setNotFoundHandler`.
