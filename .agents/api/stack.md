@@ -34,11 +34,15 @@ Dev: `@eslint/js`, `typescript-eslint`, `eslint`, `prettier`, `prisma`, `dotenv`
 `npm run type-check` · `npm run validate` (= lint → type-check → test) ·
 `npm run prisma:generate|migrate|deploy|studio` · `npm run docker:up|down`.
 
+Na raiz, `npm run prepare:api` inicia Postgres/Redis em background, aguarda os health checks e
+aplica migrations pendentes. `npm run dev:api` chama essa preparação automaticamente.
+
 ## CI (`test:ci`)
 
 O CI roda apenas smoke/unit (não exige Docker): `smoke`, `infra`, `security-baseline`, `env`,
 `errors`. Os testes de integração (`auth`, `users`) exigem Postgres/Redis locais via
-`docker compose up`.
+`npm run prepare:api` na raiz (ou `docker compose --env-file .env.example up -d` dentro de
+`apps/api`).
 
 ## Infraestrutura local (Docker)
 

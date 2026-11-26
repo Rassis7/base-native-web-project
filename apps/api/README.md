@@ -106,13 +106,14 @@ npm install
 cd apps/api
 cp .env.example .env
 # openssl rand -hex 32   # generate JWT_ACCESS_SECRET and JWT_REFRESH_SECRET
-docker compose up -d && npx prisma migrate dev && npm run dev
+cd ../..
+npm run prepare:api && npm run dev --workspace=@base/api
 ```
 
 ### Subsequent runs
 
 ```bash
-docker compose up -d && npm run dev
+npm run dev:api
 ```
 
 ### Migrations
@@ -136,8 +137,12 @@ Swagger docs at http://localhost:3000/docs
 | `npm test`            | Run tests                    |
 | `npm run lint`        | Lint + auto-fix              |
 | `npm run type-check`  | TypeScript check             |
-| `npm run docker:up`   | Start Docker services        |
+| `npm run docker:up`   | Start and wait for Docker services |
 | `npm run docker:down` | Stop Docker + remove volumes |
+
+From the monorepo root, `npm run prepare:api` starts PostgreSQL and Redis, waits for their
+health checks, then applies pending migrations. `npm run dev:api` runs this preparation before
+starting the API.
 
 ## Security
 

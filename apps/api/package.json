@@ -22,7 +22,7 @@
     "prisma:migrate": "prisma migrate dev",
     "prisma:deploy": "prisma migrate deploy",
     "prisma:studio": "prisma studio",
-    "docker:up": "docker compose up --build",
+    "docker:up": "docker compose --env-file .env.example up -d --wait --wait-timeout 60",
     "docker:down": "docker compose down -v"
   },
   "dependencies": {
