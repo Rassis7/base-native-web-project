@@ -8,15 +8,15 @@
 
 | Area | Choice |
 |---|---|
-| Framework | React Native **0.86** |
-| Platform layer | **Expo SDK 57** (with Expo Router, typed routes, React Compiler experiments) |
+| Framework | React Native **0.88** |
+| Platform layer | **Expo SDK 58** (with Expo Router, typed routes, React Compiler experiments) |
 | Navigation | **Expo Router** (file-based routes in `apps/mobile/src/app/**`) |
 | Language | **TypeScript** (strict) |
 | Styling | **NativeWind** (Tailwind) |
 | Package manager | npm (`npm ci --legacy-peer-deps` in CI) |
 | Node | ≥ 22.13 (see `apps/mobile/.nvmrc`) |
 
-> Expo v57: read https://docs.expo.dev/versions/v57.0.0/ before writing any code.
+> Expo v58: read https://docs.expo.dev/versions/v58.0.0/ before writing any code.
 
 ## State and data
 

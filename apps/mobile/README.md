@@ -1,6 +1,6 @@
 # Mobile App (`@base/mobile`)
 
-App mobile **React Native + Expo SDK 57** deste monorepo. Redeve orientação global do
+App mobile **React Native + Expo SDK 58** deste monorepo. Redeve orientação global do
 [`AGENTS.md`](../../AGENTS.md) na raiz e da documentação em
 [`.agents/mobile/`](../../.agents/mobile/), e segue o Skill
 [`web-to-react-native`](../../.opencode/skills/web-to-react-native/SKILL.md) para conversões
@@ -8,7 +8,7 @@ Web → RN.
 
 ## Stack
 
-- **Expo SDK 57** (React Native 0.86, React 19.2) com **Expo Router** (roteamento por arquivos) e
+- **Expo SDK 58** (React Native 0.88, React 19.3) com **Expo Router** (roteamento por arquivos) e
   **typed routes** habilitado.
 - **TanStack Query** (estado de servidor), **Jotai** (estado global), **React Hook Form + Zod**
   (formulários), **NativeWind** (estilos), **Expo SecureStore** (refresh token).

@@ -7,9 +7,9 @@ Then consult the detailed guides in [`../../.agents/mobile/`](../../.agents/mobi
 
 This file only adds app-specific notes that apply inside `apps/mobile`.
 
-## Expo v57
+## Expo v58
 
-Read the exact versioned docs at https://docs.expo.dev/versions/v57.0.0/ before writing any code.
+Read the exact versioned docs at https://docs.expo.dev/versions/v58.0.0/ before writing any code.
 Verify versions against `package.json` (see `.agents/mobile/stack.md`).
 
 ## Module organization

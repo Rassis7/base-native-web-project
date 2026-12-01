@@ -9,7 +9,8 @@
   "scripts": {
     "build:contracts": "npm run build --workspace=@base/contracts",
     "dev:mobile": "npm run build:contracts && npm run start --workspace=@base/mobile",
-    "dev:api": "npm run build:contracts && npm run dev --workspace=@base/api",
+    "prepare:api": "npm run docker:up --workspace=@base/api && npm run prisma:deploy --workspace=@base/api",
+    "dev:api": "npm run prepare:api && npm run build:contracts && npm run dev --workspace=@base/api",
     "build:api": "npm run build:contracts && npm run build --workspace=@base/api",
     "lint:mobile": "npm run lint --workspace=@base/mobile",
     "lint:api": "npm run lint --workspace=@base/api",
@@ -20,7 +21,23 @@
     "validate:mobile": "npm run build:contracts && npm run validate --workspace=@base/mobile",
     "validate:api": "npm run build:contracts && npm run validate --workspace=@base/api"
   },
+  "devDependencies": {
+    "lightningcss": "1.30.1"
+  },
+  "overrides": {
+    "@expo/fingerprint": {
+      "minimatch": "11.0.9"
+    },
+    "@prisma/config": {
+      "effect": "3.22.5"
+    }
+  },
   "engines": {
     "node": ">=22"
+  },
+  "dependencies": {
+    "expo": "~58.0.26",
+    "react": "19.3.0",
+    "react-native": "0.88.1"
   }
 }

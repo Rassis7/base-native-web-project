@@ -26,7 +26,7 @@ nothing is invented.
 | File | Content |
 |---|---|
 | [`architecture.md`](./mobile/architecture.md) | Code organization: modules, `shared`, layers, dependency direction, state, navigation, lists, environments (with diagrams) |
-| [`stack.md`](./mobile/stack.md) | Full stack, key dependencies and scripts (React Native, Expo SDK 57, tooling) |
+| [`stack.md`](./mobile/stack.md) | Full stack, key dependencies and scripts (React Native, Expo SDK 58, tooling) |
 | [`code-standards.md`](./mobile/code-standards.md) | How to write code: conventions, naming, imports, module organization, layer prohibitions, forms/queries/mutations |
 | [`secrets.md`](./mobile/secrets.md) | Secret handling on the client: what may enter the bundle, SecureStore, safe logging and sanitizers |
 | [`flows.md`](./mobile/flows.md) | Key flows in Mermaid: login/hydration, 401+refresh single-flight, build/OTA, logout |

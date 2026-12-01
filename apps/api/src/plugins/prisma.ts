@@ -1,5 +1,5 @@
-import { PrismaClient } from "@prisma/client";
-import type { Prisma } from "@prisma/client";
+import { PrismaPg } from "@prisma/adapter-pg";
+import { PrismaClient, type Prisma } from "../generated/prisma/client.js";
 import type { FastifyInstance } from "fastify";
 import { getEnv } from "../config/env.js";
 
@@ -15,7 +15,8 @@ export async function initPrisma(app: FastifyInstance) {
   const log: Array<Prisma.LogLevel> =
     env.NODE_ENV === "development" ? ["error", "warn"] : ["error"];
 
-  const prisma = new PrismaClient({ log, datasourceUrl: env.DATABASE_URL });
+  const adapter = new PrismaPg({ connectionString: env.DATABASE_URL });
+  const prisma = new PrismaClient({ adapter, log });
   const status = { connected: false };
 
   app.decorate("prisma", prisma);

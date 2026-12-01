@@ -46,7 +46,7 @@ export function LoginScreen() {
           </Text>
         ) : null}
 
-        <Button onPress={onSubmit} loading={isLoading} disabled={isLoading}>
+        <Button onPress={() => void onSubmit()} loading={isLoading} disabled={isLoading}>
           {isLoading ? 'Entrando...' : 'Entrar'}
         </Button>
       </Form>
